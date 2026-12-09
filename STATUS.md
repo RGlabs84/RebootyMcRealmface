@@ -1,13 +1,12 @@
 <!-- CHECKPOINT -->
-**Updated:** 2026-12-08 19:30
-**Current task:** RebootyMcRealmface 0.1.0, a server-only mod: status file and Steam rules for Watchy McRealmface, plus a configurable restarter (uptime, memory, daily times, request file; warnings in 10 languages; save, then quit with ExitCode).
-**Next step:** the release gate (mod-release skill): README.src.md on schema v4 with the server-only `no_visuals` waiver, forged with libs-Tools readme-forge; the 256 px store icon from the art review (Watchy art batch 2, subject b-mod-icon); CHANGELOG; fold; DESIGN-CHECK.tsv.
-**Blocked on:** nothing (the store icon is picked: Watchy art batch 2, b-mod-icon s11, in HexiumDist/icon.png).
-**Files in progress:** none (all committed locally; no remote yet).
-**Package extra (owner, 2026-12-08: "both"):** the package carries `WatchyMcRealmface/` (the desktop widget's 1.1.0 release zip, sha256 c86b1497..., its exe Microsoft Azure signed, and a README.txt); the same zip is the GitHub release RGlabs84/WatchyMcRealmface v1.1.0. NOT ASSESSED: whether Thunderstore accepts a package holding an .exe inside a zip; check its rules at release, and ship Hexium-only with it, or drop it there, if not.
-**Open questions for the owner:**
-- How the G-Portal server comes back after the mod quits: its panel restarting on any exit (ExitCode 0) or only on a failure (the default, 1), or by RCON only.
-- Whether to publish the mod's repo on GitHub now or at release.
+**Updated:** 2026-12-08 21:00
+**Current task:** none. RebootyMcRealmface 0.1.0 is RELEASED on Thunderstore, Hexium and GitHub (RGlabs84/RebootyMcRealmface v0.1.0), zip sha256 9b58b8a5..., DLL 20785446a13d.
+**Next step:** read Hexium's API again (it lagged at release; the download served 7 of 8 files identical, manifest rewritten as usual). Any change is a new version: the 0.1.0 zip is frozen.
+**Blocked on:** nothing.
+**Files in progress:** none. Restarter.cs shows modified in git: line endings only (LF, as built); leave it, a CRLF copy builds a different hash.
+**Store page:** README schema v4.1 (companion pictures: the Watchy McRealmface app's three notifications, pinned to the app's v1.2.1 tag; live check 3 of 3).
+**Repo:** public main is one clean commit (older history kept on the local-only branch private-history: it holds the user folder in old paths; never push it).
+**Open questions for the owner:** none.
 <!-- /CHECKPOINT -->
 
 # Gates so far, all on DLL 20785446a13d (the packaged one), 2026-12-08
