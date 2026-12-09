@@ -1,8 +1,27 @@
 # Changelog
 
-## 0.1.0
+## [0.2.0] - Run It From Your Desktop
 
-The first release.
+### Added
+- **Shut the server down on request.** `shutdown-request.txt` works like `restart-request.txt` (minutes of warning, or 0 for now): players
+  are warned, the world is saved, and the server ends with exit code 0, which most hosts leave down. The mod cannot start a stopped
+  server again. A request left over from before a start is thrown away, so it can never take a server down as it comes up.
+  `restart-cancel.txt` calls off a shutdown too. `ShutdownRequestEnabled` turns it off.
+- **Change the settings from Watchy McRealmface.** The widget drops `settings-request.txt`; the server checks every value against its own
+  range and takes all of them or none. `status.json` now carries the settings in force and the answer to the last request, so the
+  widget shows what the server has. `ExitCode`, the request switches, the names and the texts cannot be changed this way.
+  `SettingsRequestEnabled` turns it off.
+- **A Discord webhook for each server** (`DiscordWebhookUrl`): planned restarts and shutdowns in every reader's own clock, when they happen,
+  when one is called off, when the server is up, and changed settings if you want them. In the language of `WarningLanguage`.
+  No post can ping anybody. The address is a secret: it stays in the server's config, and is never synced, logged or in the status file.
+- Steam server rule `rb_sd`: 1 when the planned stop is a shutdown.
+
+### Changed
+- The shutdown warnings and the Discord posts exist in all ten languages; the nine beside English are machine translations until a
+  native speaker corrects them.
+- A new icon, in the family look of the other Mc mods.
+
+## [0.1.0] - The First Release
 
 ### Added
 - **A configurable restarter for a dedicated server.** A restart is due after `MaxUptimeHours` up (default 12), or once the

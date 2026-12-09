@@ -1,0 +1,41 @@
+RebootyMcRealmface sha256 15e3714d7f2239504151bc635d73cf1e9d86088c359320bf924741016ebc3d30, driver F9508729B36E, port 2640, 15689 MB free
+[client 11:34:38] run 20261209-113437, DLL 15e3714d7f2239504151bc635d73cf1e9d86088c359320bf924741016ebc3d30
+[client 11:34:38] mirroring C:\Program Files (x86)\Steam\steamapps\common\Valheim into %USERPROFILE%\valheim-testbed\autotest-rebooty-client\client-game (first time: a few GB; afterwards only what changed)
+[client 11:34:38] mirroring C:\Program Files (x86)\Steam\steamapps\common\Valheim dedicated server into %USERPROFILE%\valheim-testbed\autotest-rebooty-client\server-game (first time: a few GB; afterwards only what changed)
+[client 11:34:40] safety baseline: 316 real game-data file(s) hashed; registry HKCU\Software\IronGate exported
+[client 11:35:24] server up, pid 38420, after 44 s
+[client 11:35:24] client started (pid 28416; a Valheim window opens)
+[client 11:40:31] server quit by itself, exit code 0
+[client] PASS  A  the client has no RebootyMcRealmface: server-only: the client carries only this driver
+[client] PASS  A  the run's server is set: target set, server folder found
+[client] PASS  A  log during phase A: no error or exception lines
+[client] PASS  J  join: in the server's world after 14 s as Rebootytester
+[client] PASS  J  log during phase J: no error or exception lines
+[client] PASS  P  the status counts this player: players 1, who [{"name":"Rebootytester","platform":"PC"}]
+[client] PASS  P  the status names this player: name 'Rebootytester', want 'Rebootytester'
+[client] PASS  P  the status gives the platform: platform 'PC' (a Steam client is PC)
+[client] PASS  P  log during phase P: no error or exception lines
+[client] PASS  S  the status shows a planned shutdown, not a restart: verdict 'planned shutdown at 11:38 (in 2 min): requested by the admin', plan 'shutdown'
+[client] PASS  S  this player is warned of the shutdown with the time really left: centre message 'Server shutting down in 2 minutes.'
+[client] PASS  S  the planned shutdown is called off: verdict 'restarter off: status only'
+[client] PASS  S  no shutdown in the 150 s after (past the cancelled time): still on
+[client] PASS  S  no more shutdown warnings after the cancel: no centre message
+[client] PASS  S  log during phase S: no error or exception lines
+[client] PASS  Z  the one-minute shutdown warning reaches this player: Server shutting down in 1 minute. Find a safe spot!
+[client] PASS  Z  "shutting down now" reaches this player: Server shutting down in 1 minute. Find a safe spot! | Server shutting down now. The world is saved. Until next time!
+[client] PASS  Z  then the server goes: disconnected
+[client] PASS  Z  log during phase Z: no error or exception lines
+[client] PASS  end  log over the whole run: no error or exception lines
+[server] PASS  the server logged that the shutdown was called off
+[server] PASS  the server shut down on the second request
+[server] PASS  Discord is told of each planned shutdown, with a time every reader sees in their own clock
+[server] PASS  Discord is told that it was called off
+[server] PASS  Discord is told when it happens
+[server] PASS  no post can ping anybody (5 posts)
+[server] PASS  a finished world save (_main.N.ok) at the restart (11:39:57)
+[server] PASS  the server quit by itself with exit code 0 (got 0)
+[rig] PASS  the game's registry settings (HKCU\Software\IronGate) are exactly as before
+[rig] PASS  the real game data (316 file(s)) is byte-identical before and after
+
+==== VERDICT: PASS  (30 pass, 0 fail, 0 skipped of 30 checks; 0 RebootyMcRealmface error lines; DLL 15e3714d7f22)
+all output: %USERPROFILE%\valheim-testbed\autotest-rebooty-client\runs\20261209-113437

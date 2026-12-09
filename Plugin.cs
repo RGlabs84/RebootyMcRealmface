@@ -14,7 +14,8 @@ namespace RebootyMcRealmface
     ///     over FTP or SFTP, which rented hosts such as G-Portal give);
     ///   - sets a few Steam server rules (A2S_RULES) for a query-port reader;
     ///   - restarts the server: on uptime, on memory, at daily times or on request (a file dropped in the same folder), with
-    ///     warnings to every player in the admin's chosen language, a world save, then a quit the host restarts from.
+    ///     warnings to every player in the admin's chosen language, a world save, then a quit the host restarts from;
+    ///   - on request (0.2.0): shuts down for good, changes its own settings after checking them, posts to this realm's Discord webhook.
     /// Server authoritative by construction: there is no client part and nothing a client says is read.
     /// </summary>
     [BepInPlugin(ModGUID, ModName, ModVersion)]
@@ -22,7 +23,7 @@ namespace RebootyMcRealmface
     {
         public const string ModGUID = "wubarrk.rebootymcrealmface";
         public const string ModName = "RebootyMcRealmface";
-        public const string ModVersion = "0.1.0";
+        public const string ModVersion = "0.2.0";
 
         internal static Plugin Instance { get; private set; } = null!;
         internal static ManualLogSource Log { get; private set; } = null!;
@@ -114,6 +115,23 @@ namespace RebootyMcRealmface
                 return;
             }
             _configPoll = 0f;
+            ReloadIfChanged();
+        }
+
+        /// <summary>Settings changed by the mod itself: first take in a hand edit not yet read (or saving would undo it), then save once and
+        /// remember the file's new time, so that our own save is not taken for an edit.</summary>
+        internal void ChangeSettings(Action change)
+        {
+            ReloadIfChanged();
+            bool save = Config.SaveOnConfigSet;
+            Config.SaveOnConfigSet = false;
+            try { change(); Config.Save(); }
+            catch (Exception e) { Log.LogWarning($"[Settings] {e.GetType().Name}: {e.Message}"); }
+            finally { Config.SaveOnConfigSet = save; _configStamp = ConfigStamp(); }
+        }
+
+        private void ReloadIfChanged()
+        {
             try
             {
                 DateTime stamp = ConfigStamp();

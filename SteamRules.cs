@@ -25,7 +25,7 @@ namespace RebootyMcRealmface
                 _looked = true;
                 Type? t = AccessTools.TypeByName("Steamworks.SteamGameServer");
                 _set = t?.GetMethod("SetKeyValue", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string), typeof(string) }, null);
-                Plugin.Log.LogInfo(_set != null ? "[Steam] server rules will be published (rb_up, rb_mem, rb_n, rb_rs, rb_v)" : "[Steam] SteamGameServer.SetKeyValue not found: no server rules");
+                Plugin.Log.LogInfo(_set != null ? "[Steam] server rules will be published (rb_up, rb_mem, rb_n, rb_rs, rb_sd, rb_v)" : "[Steam] SteamGameServer.SetKeyValue not found: no server rules");
             }
             if (_set == null || !SteamManager.Initialized)
             {
@@ -37,6 +37,7 @@ namespace RebootyMcRealmface
                 Put("rb_mem", s.MemGB >= 0 ? s.MemGB.ToString("0.0", CultureInfo.InvariantCulture) : "");
                 Put("rb_n", s.People.Count.ToString(CultureInfo.InvariantCulture));
                 Put("rb_rs", s.Going ? "0" : (s.RestartInMin?.ToString(CultureInfo.InvariantCulture) ?? "-1"));
+                Put("rb_sd", s.Shutdown && (s.Going || s.RestartInMin != null) ? "1" : "0"); // rb_rs counts down to a shutdown, not a restart
                 Put("rb_v", Plugin.ModVersion);
             }
             catch (Exception e)

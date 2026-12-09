@@ -5,7 +5,7 @@
 # 🐏 RebootyMcRealmface
 
 ![ᛉ REBOOTYMCREALMFACE · THE SERVER RESTARTS ITSELF, AND SAYS SO](https://img.shields.io/badge/REBOOTYMCREALMFACE-THE_SERVER_RESTARTS_ITSELF%2C_AND_SAYS_SO-16a34a?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTUgNkwxIDJNNSA2TDkgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VjYzliIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.1.0](https://img.shields.io/badge/VERSION-0.1.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.2.0](https://img.shields.io/badge/VERSION-0.2.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![SERVER ONLY · NOTHING FOR PLAYERS TO INSTALL](https://img.shields.io/badge/SERVER_ONLY-NOTHING_FOR_PLAYERS_TO_INSTALL-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | ⏱️ **Uptime** | 🧠 **Memory** | 🕓 **Daily times** | 📣 **10 languages** |
@@ -22,16 +22,15 @@ Rented hosts such as G-Portal give you no shell, only FTP. So the mod also write
 
 ---
 
-![ᛞ NEW IN 0.1.0 · THE FIRST RELEASE](https://img.shields.io/badge/NEW_IN_0.1.0-THE_FIRST_RELEASE-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.2.0 · RUN IT FROM YOUR DESKTOP](https://img.shields.io/badge/NEW_IN_0.2.0-RUN_IT_FROM_YOUR_DESKTOP-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Everything is new: the restarter, the warnings, the status file and the widget that reads it.**
+**Shut down, reboot and change the rules from the Watchy McRealmface widget, and let Discord know.**
 
 | You | It |
 |---|---|
-| **turn on** `RestarterEnabled` | restarts after `MaxUptimeHours` hours up, or at `MaxMemoryGB` GB of memory, waiting for an empty server first |
-| **drop `restart-request.txt` into its folder** | restarts after the minutes the file holds, or at once for 0 |
-| **have players on** | they are warned in the middle of the screen, in the language you pick |
-| **run the Watchy McRealmface widget** | it reads the status file over FTP and can ask for a restart from your desktop |
+| **press Shut down in the widget** | warns the players, saves the world, and stays down until you start it again |
+| **change a rule in the widget** | checks every value itself, takes all of them or none, and reports what it has now |
+| **give it a Discord webhook** (`DiscordWebhookUrl`) | posts restarts, shutdowns and when it is up, in your language, without ever pinging anybody |
 
 ---
 
@@ -57,6 +56,7 @@ Rented hosts such as G-Portal give you no shell, only FTP. So the mod also write
 | 👥 **due, with players on for `MaxWaitHours` hours** | it stops waiting: it warns, then restarts |
 | 🕓 **a time in `DailyTimes`** | it warns, then restarts at that time, players or not |
 | 📄 **`restart-request.txt` appears** | it restarts after the minutes in the file (0 = now); `restart-cancel.txt` calls it off |
+| 🌙 **`shutdown-request.txt` appears** | the same, but it ends with exit code 0 and stays down, unless your host restarts on any exit (`ShutdownRequestEnabled`) |
 | 🐣 **up less than `MinUptimeMinutes` minutes** | nothing restarts, except on request |
 
 Before it goes, the world is saved. Then the server quits with `ExitCode`, and your host starts it again.
@@ -83,24 +83,53 @@ Before it goes, the world is saved. Then the server quits with `ExitCode`, and y
 | uptime, memory now and at its peak | measured on the server, live |
 | who is online, with their platform | off with `StatusIncludeNames` |
 | what the restarter is doing | "not due", "due, empty for 12 of 30 min", "planned restart at 04:00" |
+| the settings in force, and the answer to the last change | a webhook address is never in it: it only says "set" |
 
-The **Watchy McRealmface** widget for Windows reads it over FTP (with your host's own login) and sends `restart-request.txt` for you. It is in this package's `WatchyMcRealmface` folder, and on GitHub. The exe is **Microsoft Azure signed** (Microsoft Azure Trusted Signing, signer "ross gilson"). Turn the file off with `StatusFileEnabled`.
+The **Watchy McRealmface** widget for Windows reads it over FTP (with your host's own login) or from a folder on your own network, and leaves the request files for you. It is in this package's `WatchyMcRealmface` folder, and on GitHub. The exe is **Microsoft Azure signed** (Microsoft Azure Trusted Signing, signer "ross gilson"). Turn the file off with `StatusFileEnabled`.
+
+**The Manage button on each card changes that realm's rules, reboots it or shuts it down.** It asks first, and your server checks every value itself:
+
+![One realm's card in the Watchy McRealmface app, with its Manage button](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-11-card-manage.png)
+
+*The Watchy McRealmface app: every realm's card has a Manage button.*
+
+![The Manage window in the Watchy McRealmface app: restart rules, Discord webhook, Reboot now and Shut down buttons](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-09-manage-window.png)
+
+*The Watchy McRealmface app: one realm's rules, as its server reports them.*
+
+![The Watchy McRealmface app asks before a shutdown and wants the realm's name typed](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-10-shutdown-question.png)
+
+*The Watchy McRealmface app: are you sure? A shutdown wants the name typed.*
 
 The app also gives you Windows notifications before, during and after a restart:
 
-![Windows notification from the Watchy McRealmface app: Emberfall will restart soon, in about 4 minutes if the hall stays empty](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.2.1/docs/shots/app-06-notice-will-restart.png)
+![Windows notification from the Watchy McRealmface app: Emberfall will restart soon, in about 4 minutes if the hall stays empty](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-06-notice-will-restart.png)
 
 *The Watchy McRealmface app, before: a realm will restart soon.*
 
-![Windows notification from the Watchy McRealmface app: Emberfall is restarting, the world is being saved](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.2.1/docs/shots/app-07-notice-restarting.png)
+![Windows notification from the Watchy McRealmface app: Emberfall is restarting, the world is being saved](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-07-notice-restarting.png)
 
 *The Watchy McRealmface app, during: the realm is restarting.*
 
-![Windows notification from the Watchy McRealmface app: Emberfall is back up, the restart is complete](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.2.1/docs/shots/app-08-notice-back-up.png)
+![Windows notification from the Watchy McRealmface app: Emberfall is back up, the restart is complete](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-08-notice-back-up.png)
 
 *The Watchy McRealmface app, after: the realm is back up.*
 
-The server also publishes uptime, memory, players and the next restart as Steam server rules (`rb_up`, `rb_mem`, `rb_n`, `rb_rs`), never names: `SteamRulesEnabled`. **Steam-only servers only:** a crossplay server answers no Steam query, so there the widget reads the status file over FTP.
+The server also publishes uptime, memory, players and the next restart as Steam server rules (`rb_up`, `rb_mem`, `rb_n`, `rb_rs`, `rb_sd`), never names: `SteamRulesEnabled`. **Steam-only servers only:** a crossplay server answers no Steam query, so there the widget reads the status file over FTP.
+
+---
+
+![ᚹ IV · DISCORD](https://img.shields.io/badge/IV-DISCORD-16a34a?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlY2M5YiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+
+**One webhook for each server, so every realm can speak in its own channel.**
+
+| It posts | Turn it off with |
+|---|---|
+| a planned restart or shutdown, in each reader's own clock; when it happens; when it is called off | `DiscordStops` |
+| that the server is up | `DiscordOnline` |
+| settings changed from the widget (off unless you turn it on) | `DiscordSettings` |
+
+The address is a secret. It stays in the server's config: never synced to players, never in the log or the status file.
 
 ---
 
@@ -135,7 +164,9 @@ The server also publishes uptime, memory, players and the next restart as Steam 
 |---|---|
 | `restart-request.txt` holding `10` | warns for 10 minutes, then restarts |
 | `restart-request.txt` holding `0` | restarts now (the world is saved first) |
-| `restart-cancel.txt` | calls off a planned restart |
+| `shutdown-request.txt` holding `10` or `0` | the same, then stays down |
+| `restart-cancel.txt` | calls off a planned restart or shutdown |
+| `settings-request.txt` holding lines such as `MaxUptimeHours = 48` | changes those settings, all or none (`SettingsRequestEnabled`) |
 
 The mod deletes each file once it has read it (`RequestFileEnabled`).
 
@@ -162,8 +193,9 @@ The mod deletes each file once it has read it (`RequestFileEnabled`).
 |---|---|
 | 1 - General | `ServerConfigLocked` · `ServerName` |
 | 2 - Status | `StatusFileEnabled` · `StatusIntervalSeconds` · `StatusIncludeNames` · `SteamRulesEnabled` |
-| 3 - Restarter | `RestarterEnabled` · `MaxUptimeHours` · `MaxMemoryGB` · `MemoryMinUptimeHours` · `OnlyWhenEmpty` · `EmptyMinutes` · `MaxWaitHours` · `DailyTimes` · `WarnMinutes` · `MinUptimeMinutes` · `RequestFileEnabled` · `ExitCode` |
+| 3 - Restarter | `RestarterEnabled` · `MaxUptimeHours` · `MaxMemoryGB` · `MemoryMinUptimeHours` · `OnlyWhenEmpty` · `EmptyMinutes` · `MaxWaitHours` · `DailyTimes` · `WarnMinutes` · `MinUptimeMinutes` · `RequestFileEnabled` · `ShutdownRequestEnabled` · `SettingsRequestEnabled` · `ExitCode` |
 | 4 - Messages | `WarningLanguage` · `TextWarnMinutes` · `TextWarnOneMinute` · `TextRestartingNow` |
+| 5 - Discord | `DiscordWebhookUrl` · `DiscordStops` · `DiscordOnline` · `DiscordSettings` |
 
 Every entry carries its own description and range in the file.
 
@@ -186,6 +218,7 @@ Every entry carries its own description and range in the file.
 | ![ᛇ Eihwaz](https://img.shields.io/badge/-EIHWAZ-16a34a?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxVjEzTTUgMUw4IDRNNSAxM0wyIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZWNjOWIiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the yew, endurance | the restart |
 | ![ᚱ Raidho](https://img.shields.io/badge/-RAIDHO-16a34a?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDdMOCAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VjYzliIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the ride, the road | the warnings and the words |
 | ![ᚨ Ansuz](https://img.shields.io/badge/-ANSUZ-16a34a?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgMUw4IDVNMyA1TDggOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VjYzliIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | Odin's word, a message | the status for the widget |
+| ![ᚹ Wunjo](https://img.shields.io/badge/-WUNJO-16a34a?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlY2M5YiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | joy, fellowship | Discord |
 | ![ᛃ Jera](https://img.shields.io/badge/-JERA-3d3d3d?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNCAyTDEgNUw0IDhNNiA2TDkgOUw2IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NDk0OTQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the harvest, the year's reckoning | the ledger of defaults |
 | ![ᚠ Fehu](https://img.shields.io/badge/-FEHU-1b1b1b?style=for-the-badge&labelColor=8b1e1e&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgNUw4IDFNMyA5TDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMzVhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | cattle, wealth earned | the toolbox |
 | ![ᚷ Gebo](https://img.shields.io/badge/-GEBO-1f4e79?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxTDkgMTNNOSAxTDEgMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgzOWRiNSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | the gift, give and take | multiplayer |

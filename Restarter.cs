@@ -16,6 +16,9 @@ namespace RebootyMcRealmface
     ///   due with players, OnlyWhenEmpty off, or waited MaxWaitHours -> announce, warn at WarnMinutes, restart
     ///   a DailyTimes time comes within the longest warning  -> announce, warn, restart at that time
     ///   restart-request.txt appears                         -> the same, after its minutes (0: now); restart-cancel.txt calls it off
+    ///   shutdown-request.txt appears                        -> the same warnings and save, but the process ends with code 0: the host
+    ///                                                          leaves it down. One left over from before the start is thrown away
+    ///   settings-request.txt appears                        -> Adjust checks and applies it
     /// A planned restart with nobody online is done at once. Nothing is restarted in the first MinUptimeMinutes, except on request.
     /// The restart: tell everyone, write the status ("deactivating"), wait 3 s for the message to land, save the world
     /// (ZNet.Save(true), synchronous; decompile ZNet.cs:1401-1425), then Application.Quit(ExitCode). Vanilla's quit path saves
@@ -24,14 +27,16 @@ namespace RebootyMcRealmface
     /// </summary>
     internal sealed class Restarter
     {
-        internal const string RequestFile = "restart-request.txt", CancelFile = "restart-cancel.txt";
+        internal const string RequestFile = "restart-request.txt", CancelFile = "restart-cancel.txt", ShutdownFile = "shutdown-request.txt";
 
         internal string Verdict { get; private set; } = "starting";
         internal DateTime? PlannedUtc { get; private set; }
         internal bool Going { get; private set; }
+        internal bool Shutdown { get; private set; }   // the planned (or running) stop is a shutdown, not a restart
 
         private string _reason = "";
         private DateTime? _emptySince, _dueSince;
+        private bool _swept;
         private readonly HashSet<int> _warned = new HashSet<int>();
         private readonly HashSet<DateTime> _dailyDone = new HashSet<DateTime>();
 
@@ -43,6 +48,12 @@ namespace RebootyMcRealmface
             if (Going)
             {
                 return;
+            }
+            if (!_swept)
+            {
+                _swept = true;
+                SweepLeftovers();
+                if (Settings.DiscordOnline.Value) Discord.Say(Words.Post.Online);
             }
             int people = Roster.Now().Count;
             if (people == 0) _emptySince ??= now; else _emptySince = null;
@@ -114,12 +125,15 @@ namespace RebootyMcRealmface
             return "not due: " + string.Join(", ", parts);
         }
 
-        private void Plan(DateTime atUtc, string reason)
+        private void Plan(DateTime atUtc, string reason, bool shutdown = false)
         {
             PlannedUtc = atUtc;
+            Shutdown = shutdown;
             _reason = reason;
             _warned.Clear();
-            Plugin.Log.LogInfo($"[Restarter] restart planned at {atUtc.ToLocalTime():HH:mm:ss}: {reason}");
+            Plugin.Log.LogInfo($"[Restarter] {(shutdown ? "shutdown" : "restart")} planned at {atUtc.ToLocalTime():HH:mm:ss}: {reason}");
+            // with nobody on it happens at once, and that is the one post worth making
+            if (Settings.DiscordStops.Value && Roster.Now().Count > 0) Discord.Say(shutdown ? Words.Post.ShutdownPlanned : Words.Post.RestartPlanned, Discord.When(atUtc));
         }
 
         private void Countdown(DateTime now, DateTime at, int people)
@@ -127,7 +141,7 @@ namespace RebootyMcRealmface
             double left = (at - now).TotalMinutes;
             if (people == 0 || left <= 0)
             {
-                Restart(people == 0 ? $"{_reason} (nobody online)" : _reason);
+                Stop(people == 0 ? $"{_reason} (nobody online)" : _reason, Shutdown);
                 return;
             }
             // the closest warning not yet given; the earlier ones it passed are skipped, never fired late in a burst
@@ -139,12 +153,23 @@ namespace RebootyMcRealmface
                 // say the time really left, never the mark: a restart asked for 2 minutes out crosses the 5-minute mark at
                 // once, and "in 5 minutes" would be wrong (found while writing the client test, 2026-12-08)
                 int say = Math.Min(due, Math.Max(1, (int)Math.Ceiling(left - 0.05)));
-                Words.Tell(say == 1 ? Words.Get(Words.Key.WarnOneMinute) : Words.Get(Words.Key.WarnMinutes, say));
+                Words.Tell(say == 1 ? Words.Get(Shutdown ? Words.Key.ShutdownOneMinute : Words.Key.WarnOneMinute)
+                    : Words.Get(Shutdown ? Words.Key.ShutdownMinutes : Words.Key.WarnMinutes, say));
             }
-            Verdict = $"planned restart at {at.ToLocalTime():HH:mm} (in {Math.Ceiling(left):0} min): {_reason}";
+            Verdict = $"planned {(Shutdown ? "shutdown" : "restart")} at {at.ToLocalTime():HH:mm} (in {Math.Ceiling(left):0} min): {_reason}";
         }
 
-        /// <summary>The admin's two files, put in by FTP. A request is acted on only once it is deleted, so it can never loop.</summary>
+        /// <summary>A shutdown asked for while the server was already down must not take it down again at its next start.</summary>
+        private static void SweepLeftovers()
+        {
+            string left = Path.Combine(Plugin.Folder, ShutdownFile);
+            if (File.Exists(left) && TryTake(left, out _))
+            {
+                Plugin.Log.LogWarning($"[Restarter] {ShutdownFile} was there before this start: thrown away, not acted on");
+            }
+        }
+
+        /// <summary>The admin's files, put in by FTP or over the network. A request is acted on only once it is deleted, so it can never loop.</summary>
         private void ReadRequests(DateTime now)
         {
             if (!Settings.RequestFileEnabled.Value)
@@ -156,16 +181,31 @@ namespace RebootyMcRealmface
             {
                 if (PlannedUtc != null)
                 {
-                    Plugin.Log.LogInfo($"[Restarter] planned restart called off by {CancelFile}");
+                    Plugin.Log.LogInfo($"[Restarter] planned {(Shutdown ? "shutdown" : "restart")} called off by {CancelFile}");
+                    if (Settings.DiscordStops.Value) Discord.Say(Words.Post.CalledOff);
                 }
                 PlannedUtc = null;
+                Shutdown = false;
                 _dueSince = now; // a due restart starts its wait over
             }
-            if (!File.Exists(request) || !TryTake(request, out string body))
+            string adjust = Path.Combine(Plugin.Folder, Adjust.RequestFile), down = Path.Combine(Plugin.Folder, ShutdownFile);
+            if (Settings.SettingsRequestEnabled.Value && Arrived(adjust) && TryTake(adjust, out string wanted))
+            {
+                Plugin.Instance.ChangeSettings(() => Adjust.Apply(wanted, now));
+                Plugin.Instance.Publish(); // the answer is in the status file at once
+            }
+            if (Settings.ShutdownRequestEnabled.Value && Arrived(down) && TryTake(down, out string when))
+            {
+                if (File.Exists(request)) TryTake(request, out _); // asked for both: the shutdown counts
+                int wait = Minutes(when);
+                if (wait == 0) Stop("requested by the admin", shutdown: true); else Plan(now.AddMinutes(wait), "requested by the admin", shutdown: true);
+                return;
+            }
+            if (!Arrived(request) || !TryTake(request, out string body))
             {
                 return;
             }
-            int minutes = int.TryParse(body.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int m) ? Math.Max(0, Math.Min(m, 1440)) : Warnings().FirstOrDefault();
+            int minutes = Minutes(body);
             if (minutes == 0)
             {
                 Restart("requested by the admin");
@@ -173,6 +213,33 @@ namespace RebootyMcRealmface
             }
             Plan(now.AddMinutes(minutes), "requested by the admin");
         }
+
+        private readonly Dictionary<string, KeyValuePair<string, int>> _arriving = new Dictionary<string, KeyValuePair<string, int>>();
+
+        /// <summary>Is the request there, and whole? Over FTP or a network folder it can be seen while it is still being written, so it counts
+        /// only once it looks the same as a second ago (an empty one, which may just not have its text yet, after five). No clock is compared:
+        /// the writer's may be wrong.</summary>
+        private bool Arrived(string path)
+        {
+            var f = new FileInfo(path);
+            if (!f.Exists)
+            {
+                _arriving.Remove(path);
+                return false;
+            }
+            string look = f.Length + " " + f.LastWriteTimeUtc.Ticks;
+            int same = _arriving.TryGetValue(path, out var before) && before.Key == look ? before.Value + 1 : 0;
+            _arriving[path] = new KeyValuePair<string, int>(look, same);
+            if (same < (f.Length > 0 ? 1 : 5))
+            {
+                return false;
+            }
+            _arriving.Remove(path);
+            return true;
+        }
+
+        private static int Minutes(string body) =>
+            int.TryParse(body.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int m) ? Math.Max(0, Math.Min(m, 1440)) : Warnings().FirstOrDefault();
 
         private static bool TryTake(string path, out string body)
         {
@@ -224,7 +291,9 @@ namespace RebootyMcRealmface
             return best;
         }
 
-        internal void Restart(string reason)
+        internal void Restart(string reason) => Stop(reason, shutdown: false);
+
+        private void Stop(string reason, bool shutdown)
         {
             if (Going)
             {
@@ -232,14 +301,16 @@ namespace RebootyMcRealmface
             }
             Going = true;
             PlannedUtc = null;
-            Verdict = $"restarting now: {reason}";
-            Plugin.Log.LogInfo($"[Restarter] RESTARTING: {reason}");
-            Words.Tell(Words.Get(Words.Key.RestartingNow));
+            Shutdown = shutdown;
+            Verdict = $"{(shutdown ? "shutting down" : "restarting")} now: {reason}";
+            Plugin.Log.LogInfo($"[Restarter] {(shutdown ? "SHUTTING DOWN" : "RESTARTING")}: {reason}");
+            Words.Tell(Words.Get(shutdown ? Words.Key.ShuttingDownNow : Words.Key.RestartingNow));
+            if (Settings.DiscordStops.Value) Discord.Say(shutdown ? Words.Post.ShutdownNow : Words.Post.RestartNow);
             Plugin.Instance.Publish(); // the widget sees "deactivating" before the server goes
-            Plugin.Instance.StartCoroutine(SaveAndQuit());
+            Plugin.Instance.StartCoroutine(SaveAndQuit(shutdown));
         }
 
-        private static IEnumerator SaveAndQuit()
+        private static IEnumerator SaveAndQuit(bool shutdown)
         {
             yield return new WaitForSecondsRealtime(3f);
             try
@@ -255,8 +326,10 @@ namespace RebootyMcRealmface
                 Plugin.Log.LogWarning($"[Restarter] save before quit failed ({e.Message}); vanilla's quit saves once more");
             }
             yield return new WaitForSecondsRealtime(1f);
-            Plugin.Log.LogInfo($"[Restarter] quitting with exit code {Settings.ExitCode.Value} for the host to start the server again");
-            Application.Quit(Settings.ExitCode.Value);
+            Discord.Flush(3000);
+            int code = shutdown ? 0 : Settings.ExitCode.Value;
+            Plugin.Log.LogInfo($"[Restarter] quitting with exit code {code} {(shutdown ? "for the host to leave the server down" : "for the host to start the server again")}");
+            Application.Quit(code);
         }
     }
 }

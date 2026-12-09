@@ -56,7 +56,7 @@ def main(host, port):
             rules[k] = v
         mine = {k: v for k, v in rules.items() if k.startswith("rb_")}
         print(f"      rules: {len(rules)} in all; the mod's: {mine}")
-        for k in ("rb_up", "rb_mem", "rb_n", "rb_rs", "rb_v"):
+        for k in ("rb_up", "rb_mem", "rb_n", "rb_rs", "rb_sd", "rb_v"):
             present = k in mine
             ok &= present
             print(f"{'PASS' if present else 'FAIL'}  a2s rule {k} present ({mine.get(k, 'missing')})")

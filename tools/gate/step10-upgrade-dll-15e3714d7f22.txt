@@ -1,0 +1,9 @@
+date 2026-12-09 12:04:47; RebootyMcRealmface DLL sha256 15e3714d7f2239504151bc635d73cf1e9d86088c359320bf924741016ebc3d30
+PASS  upgrade: 0.1.0 ran first, then this build on the same world and config
+PASS  upgrade: the world 0.1.0 saved is read from disk
+PASS  upgrade: all 22 settings of 0.1.0 keep their values (lost or changed: 0)
+PASS  upgrade: the restarter runs by the old rules, the new settings are added with their defaults
+PASS  upgrade: 0 error lines naming the mod
+PASS  registry HKCU\Software\IronGate exactly as before
+==== VERDICT: PASS  (0 failed, 0 not assessed, of 6 checks; DLL 15e3714d7f22)
+results: %USERPROFILE%\valheim-testbed\autotest-rebooty\scenarios-20261209-120447\results.txt

@@ -25,16 +25,15 @@ Rented hosts such as G-Portal give you no shell, only FTP. So the mod also write
 
 ---
 
-{{rune ᛞ | NEW IN 0.1.0 | THE FIRST RELEASE | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | RUN IT FROM YOUR DESKTOP | 8b1e1e}}
 
-**Everything is new: the restarter, the warnings, the status file and the widget that reads it.**
+**Shut down, reboot and change the rules from the Watchy McRealmface widget, and let Discord know.**
 
 | You | It |
 |---|---|
-| **turn on** {{key RestarterEnabled}} | restarts after {{key MaxUptimeHours}} hours up, or at {{key MaxMemoryGB}} GB of memory, waiting for an empty server first |
-| **drop `restart-request.txt` into its folder** | restarts after the minutes the file holds, or at once for 0 |
-| **have players on** | they are warned in the middle of the screen, in the language you pick |
-| **run the Watchy McRealmface widget** | it reads the status file over FTP and can ask for a restart from your desktop |
+| **press Shut down in the widget** | warns the players, saves the world, and stays down until you start it again |
+| **change a rule in the widget** | checks every value itself, takes all of them or none, and reports what it has now |
+| **give it a Discord webhook** ({{key DiscordWebhookUrl}}) | posts restarts, shutdowns and when it is up, in your language, without ever pinging anybody |
 
 ---
 
@@ -60,6 +59,7 @@ Rented hosts such as G-Portal give you no shell, only FTP. So the mod also write
 | 👥 **due, with players on for {{key MaxWaitHours}} hours** | it stops waiting: it warns, then restarts |
 | 🕓 **a time in {{key DailyTimes}}** | it warns, then restarts at that time, players or not |
 | 📄 **`restart-request.txt` appears** | it restarts after the minutes in the file (0 = now); `restart-cancel.txt` calls it off |
+| 🌙 **`shutdown-request.txt` appears** | the same, but it ends with exit code 0 and stays down, unless your host restarts on any exit ({{key ShutdownRequestEnabled}}) |
 | 🐣 **up less than {{key MinUptimeMinutes}} minutes** | nothing restarts, except on request |
 
 Before it goes, the world is saved. Then the server quits with {{key ExitCode}}, and your host starts it again.
@@ -86,18 +86,41 @@ Before it goes, the world is saved. Then the server quits with {{key ExitCode}},
 | uptime, memory now and at its peak | measured on the server, live |
 | who is online, with their platform | off with {{key StatusIncludeNames}} |
 | what the restarter is doing | "not due", "due, empty for 12 of 30 min", "planned restart at 04:00" |
+| the settings in force, and the answer to the last change | a webhook address is never in it: it only says "set" |
 
-The **Watchy McRealmface** widget for Windows reads it over FTP (with your host's own login) and sends `restart-request.txt` for you. It is in this package's `WatchyMcRealmface` folder, and on GitHub. The exe is **Microsoft Azure signed** (Microsoft Azure Trusted Signing, signer "ross gilson"). Turn the file off with {{key StatusFileEnabled}}.
+The **Watchy McRealmface** widget for Windows reads it over FTP (with your host's own login) or from a folder on your own network, and leaves the request files for you. It is in this package's `WatchyMcRealmface` folder, and on GitHub. The exe is **Microsoft Azure signed** (Microsoft Azure Trusted Signing, signer "ross gilson"). Turn the file off with {{key StatusFileEnabled}}.
+
+**The Manage button on each card changes that realm's rules, reboots it or shuts it down.** It asks first, and your server checks every value itself:
+
+{{shot screenshots/01-card-manage.png | One realm's card in the Watchy McRealmface app, with its Manage button | The Watchy McRealmface app: every realm's card has a Manage button.}}
+
+{{shot screenshots/02-manage-window.png | The Manage window in the Watchy McRealmface app: restart rules, Discord webhook, Reboot now and Shut down buttons | The Watchy McRealmface app: one realm's rules, as its server reports them.}}
+
+{{shot screenshots/03-shutdown-question.png | The Watchy McRealmface app asks before a shutdown and wants the realm's name typed | The Watchy McRealmface app: are you sure? A shutdown wants the name typed.}}
 
 The app also gives you Windows notifications before, during and after a restart:
 
-{{shot screenshots/01-notice-will-restart.png | Windows notification from the Watchy McRealmface app: Emberfall will restart soon, in about 4 minutes if the hall stays empty | The Watchy McRealmface app, before: a realm will restart soon.}}
+{{shot screenshots/04-notice-will-restart.png | Windows notification from the Watchy McRealmface app: Emberfall will restart soon, in about 4 minutes if the hall stays empty | The Watchy McRealmface app, before: a realm will restart soon.}}
 
-{{shot screenshots/02-notice-restarting.png | Windows notification from the Watchy McRealmface app: Emberfall is restarting, the world is being saved | The Watchy McRealmface app, during: the realm is restarting.}}
+{{shot screenshots/05-notice-restarting.png | Windows notification from the Watchy McRealmface app: Emberfall is restarting, the world is being saved | The Watchy McRealmface app, during: the realm is restarting.}}
 
-{{shot screenshots/03-notice-back-up.png | Windows notification from the Watchy McRealmface app: Emberfall is back up, the restart is complete | The Watchy McRealmface app, after: the realm is back up.}}
+{{shot screenshots/06-notice-back-up.png | Windows notification from the Watchy McRealmface app: Emberfall is back up, the restart is complete | The Watchy McRealmface app, after: the realm is back up.}}
 
-The server also publishes uptime, memory, players and the next restart as Steam server rules (`rb_up`, `rb_mem`, `rb_n`, `rb_rs`), never names: {{key SteamRulesEnabled}}. **Steam-only servers only:** a crossplay server answers no Steam query, so there the widget reads the status file over FTP.
+The server also publishes uptime, memory, players and the next restart as Steam server rules (`rb_up`, `rb_mem`, `rb_n`, `rb_rs`, `rb_sd`), never names: {{key SteamRulesEnabled}}. **Steam-only servers only:** a crossplay server answers no Steam query, so there the widget reads the status file over FTP.
+
+---
+
+{{rune ᚹ | IV | DISCORD | 16a34a}}
+
+**One webhook for each server, so every realm can speak in its own channel.**
+
+| It posts | Turn it off with |
+|---|---|
+| a planned restart or shutdown, in each reader's own clock; when it happens; when it is called off | {{key DiscordStops}} |
+| that the server is up | {{key DiscordOnline}} |
+| settings changed from the widget (off unless you turn it on) | {{key DiscordSettings}} |
+
+The address is a secret. It stays in the server's config: never synced to players, never in the log or the status file.
 
 ---
 
@@ -120,7 +143,9 @@ The server also publishes uptime, memory, players and the next restart as Steam 
 |---|---|
 | `restart-request.txt` holding `10` | warns for 10 minutes, then restarts |
 | `restart-request.txt` holding `0` | restarts now (the world is saved first) |
-| `restart-cancel.txt` | calls off a planned restart |
+| `shutdown-request.txt` holding `10` or `0` | the same, then stays down |
+| `restart-cancel.txt` | calls off a planned restart or shutdown |
+| `settings-request.txt` holding lines such as `MaxUptimeHours = 48` | changes those settings, all or none ({{key SettingsRequestEnabled}}) |
 
 The mod deletes each file once it has read it ({{key RequestFileEnabled}}).
 
@@ -147,8 +172,9 @@ The mod deletes each file once it has read it ({{key RequestFileEnabled}}).
 |---|---|
 | 1 - General | {{key ServerConfigLocked}} · {{key ServerName}} |
 | 2 - Status | {{key StatusFileEnabled}} · {{key StatusIntervalSeconds}} · {{key StatusIncludeNames}} · {{key SteamRulesEnabled}} |
-| 3 - Restarter | {{key RestarterEnabled}} · {{key MaxUptimeHours}} · {{key MaxMemoryGB}} · {{key MemoryMinUptimeHours}} · {{key OnlyWhenEmpty}} · {{key EmptyMinutes}} · {{key MaxWaitHours}} · {{key DailyTimes}} · {{key WarnMinutes}} · {{key MinUptimeMinutes}} · {{key RequestFileEnabled}} · {{key ExitCode}} |
+| 3 - Restarter | {{key RestarterEnabled}} · {{key MaxUptimeHours}} · {{key MaxMemoryGB}} · {{key MemoryMinUptimeHours}} · {{key OnlyWhenEmpty}} · {{key EmptyMinutes}} · {{key MaxWaitHours}} · {{key DailyTimes}} · {{key WarnMinutes}} · {{key MinUptimeMinutes}} · {{key RequestFileEnabled}} · {{key ShutdownRequestEnabled}} · {{key SettingsRequestEnabled}} · {{key ExitCode}} |
 | 4 - Messages | {{key WarningLanguage}} · {{key TextWarnMinutes}} · {{key TextWarnOneMinute}} · {{key TextRestartingNow}} |
+| 5 - Discord | {{key DiscordWebhookUrl}} · {{key DiscordStops}} · {{key DiscordOnline}} · {{key DiscordSettings}} |
 
 Every entry carries its own description and range in the file.
 

@@ -14,6 +14,7 @@ RUNE_SEALS = {
     "ᛇ": "the restart",
     "ᚱ": "the warnings and the words",
     "ᚨ": "the status for the widget",
+    "ᚹ": "Discord",
     "ᛃ": "the ledger of defaults",
     "ᚠ": "the toolbox",
     "ᚷ": "multiplayer",

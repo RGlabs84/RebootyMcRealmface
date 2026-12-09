@@ -9,6 +9,9 @@
 //   C  restart-cancel.txt: the plan is called off; no restart and no "restarting now" in the 150 s after
 //   R  restart-request.txt "1": the one-minute warning, then "restarting now", then the server goes (it saves and quits; the
 //      runner checks the save and the exit code)
+// With RB_END=shutdown (run-client.ps1 -End shutdown, 0.2.0; restarter off, a local webhook) it runs J, P and instead of the rest:
+//   S  shutdown-request.txt "2": planned as a shutdown, this player is warned "shutting down in 2 minutes"; restart-cancel.txt calls it off
+//   Z  shutdown-request.txt "1": the one-minute warning, "shutting down now", then the server goes (the runner checks exit code 0)
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -161,6 +164,40 @@ namespace RebootyAutoTest
             File.WriteAllText(Path.Combine(Out, "restart-seen.txt"), DateTime.UtcNow.ToString("o", IC));
         }
 
+        IEnumerator PhaseS()
+        {
+            int mark = MessageMark();
+            Drop("shutdown-request.txt", "2");
+            JObject s = null;
+            yield return WaitFor(() => Verdict(s = Server()).StartsWith("planned shutdown at") && (string)s["plan"] == "shutdown" && (int?)s["restartInMin"] is int m && m >= 1 && m <= 2, 30f);
+            Check(waitOk, "the status shows a planned shutdown, not a restart", $"verdict '{Verdict(s)}', plan '{(string)s?["plan"]}'");
+            yield return WaitFor(() => MessagesSince(mark).Count > 0, 30f);
+            string got = MessagesSince(mark).FirstOrDefault() ?? "(none)";
+            yield return Shot("warn-shutdown-2-minutes", keepHud: true);
+            Check(got == "Server shutting down in 2 minutes.", "this player is warned of the shutdown with the time really left", $"centre message '{got}'");
+            mark = MessageMark();
+            Drop("restart-cancel.txt", "cancel");
+            yield return WaitFor(() => (s = Server()) != null && s["plan"] == null && s["restartInMin"] == null, 30f);
+            Check(waitOk, "the planned shutdown is called off", $"verdict '{Verdict(s)}'");
+            yield return WaitFor(() => !Connected, 150f);
+            Check(!waitOk, "no shutdown in the 150 s after (past the cancelled time)", waitOk ? "disconnected" : "still on");
+            Check(MessagesSince(mark).Count == 0, "no more shutdown warnings after the cancel", string.Join(" | ", MessagesSince(mark).DefaultIfEmpty("no centre message")));
+        }
+
+        IEnumerator PhaseZ()
+        {
+            int mark = MessageMark();
+            Drop("shutdown-request.txt", "1");
+            yield return WaitFor(() => MessagesSince(mark).Contains("Server shutting down in 1 minute. Find a safe spot!"), 30f);
+            Check(waitOk, "the one-minute shutdown warning reaches this player", string.Join(" | ", MessagesSince(mark).DefaultIfEmpty("(none)")));
+            yield return WaitFor(() => MessagesSince(mark).Contains("Server shutting down now. The world is saved. Until next time!"), 100f);
+            if (waitOk) yield return Shot("shutting-down-now", keepHud: true);
+            Check(waitOk, "\"shutting down now\" reaches this player", string.Join(" | ", MessagesSince(mark).DefaultIfEmpty("(none)")));
+            yield return WaitFor(() => !Connected, 60f);
+            Check(waitOk, "then the server goes", waitOk ? "disconnected" : "still connected 60 s later");
+            File.WriteAllText(Path.Combine(Out, "restart-seen.txt"), DateTime.UtcNow.ToString("o", IC));
+        }
+
         IEnumerator ClientMain()
         {
             yield return RunPhase("J", "join the dedicated server running RebootyMcRealmface", Join);
@@ -173,10 +210,17 @@ namespace RebootyAutoTest
                 ("C", "restart-cancel.txt calls the plan off", PhaseC),
                 ("R", "the one-minute warning, \"restarting now\", then the server goes", PhaseR),
             };
+            if (Environment.GetEnvironmentVariable("RB_END") == "shutdown")
+                phases = new (string, string, Func<IEnumerator>)[]
+                {
+                    phases[0],
+                    ("S", "a requested shutdown is planned, this player is warned, and it can be called off", PhaseS),
+                    ("Z", "the one-minute warning, \"shutting down now\", then the server goes", PhaseZ),
+                };
             foreach (var (name, title, body) in phases)
             {
                 if (finished) yield break;
-                if (!Connected && name != "R") { phase = name; Result("SKIP", title, "not connected to the server any more"); continue; }
+                if (!Connected && name != "R" && name != "Z") { phase = name; Result("SKIP", title, "not connected to the server any more"); continue; }
                 yield return RunPhase(name, title, body);
             }
         }

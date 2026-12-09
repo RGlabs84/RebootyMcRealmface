@@ -4,7 +4,8 @@ using ServerSync;
 namespace RebootyMcRealmface
 {
     /// <summary>
-    /// Every setting is server-owned (bound and added to ServerSync, locked by ServerConfigLocked), because every one of them
+    /// Every setting is server-owned (bound and added to ServerSync, locked by ServerConfigLocked; the Discord ones are local to the
+    /// server and not synced at all, because the webhook is a secret), because every one of them
     /// changes what the server does to the world and to its players. Names stay English (9L trap 6).
     /// </summary>
     internal static class Settings
@@ -29,6 +30,13 @@ namespace RebootyMcRealmface
         internal static ConfigEntry<float> MinUptimeMinutes = null!;
         internal static ConfigEntry<bool> RequestFileEnabled = null!;
         internal static ConfigEntry<int> ExitCode = null!;
+        internal static ConfigEntry<bool> ShutdownRequestEnabled = null!;
+        internal static ConfigEntry<bool> SettingsRequestEnabled = null!;
+
+        internal static ConfigEntry<string> DiscordWebhookUrl = null!;
+        internal static ConfigEntry<bool> DiscordStops = null!;
+        internal static ConfigEntry<bool> DiscordOnline = null!;
+        internal static ConfigEntry<bool> DiscordSettings = null!;
 
         internal static ConfigEntry<Words.Language> WarningLanguage = null!;
         internal static ConfigEntry<string> TextWarnMinutes = null!;
@@ -72,6 +80,10 @@ namespace RebootyMcRealmface
                 new ConfigDescription("The process exit code after the save. Most hosts bring a server back after a stop that is not 0; set 0 if yours restarts on any exit.",
                     new AcceptableValueRange<int>(0, 255)));
             sync.AddConfigEntry(ExitCode);
+            ShutdownRequestEnabled = S(cfg, sync, "3 - Restarter", "ShutdownRequestEnabled", true,
+                "Shut down on request: a file named shutdown-request.txt, like restart-request.txt. The server then ends with exit code 0, which most hosts leave down (a host that restarts on any exit brings it back). The mod cannot start a stopped server. Needs RequestFileEnabled.");
+            SettingsRequestEnabled = S(cfg, sync, "3 - Restarter", "SettingsRequestEnabled", true,
+                "Let Watchy McRealmface change the restarter's and Discord's settings through a file named settings-request.txt in the same folder. Every value is checked against its range here. Needs RequestFileEnabled.");
 
             WarningLanguage = cfg.Bind("4 - Messages", "WarningLanguage", Words.Language.English,
                 "Language of the in-game restart warnings. The server cannot know each player's language, so the admin picks one.");
@@ -79,6 +91,13 @@ namespace RebootyMcRealmface
             TextWarnMinutes = S(cfg, sync, "4 - Messages", "TextWarnMinutes", "", "Your own words for the warning, {0} = minutes. Empty: the built-in text in WarningLanguage.");
             TextWarnOneMinute = S(cfg, sync, "4 - Messages", "TextWarnOneMinute", "", "Your own words for the last-minute warning. Empty: built-in.");
             TextRestartingNow = S(cfg, sync, "4 - Messages", "TextRestartingNow", "", "Your own words for the moment of the restart. Empty: built-in.");
+
+            // never added to ServerSync: ServerSync sends its entries to every client that carries it, and a webhook address is a secret
+            DiscordWebhookUrl = cfg.Bind("5 - Discord", "DiscordWebhookUrl", "",
+                "This server's Discord webhook address. A secret: it stays in this file, and is never synced, logged or shown in status.json. Empty: no posts.");
+            DiscordStops = cfg.Bind("5 - Discord", "DiscordStops", true, "Post planned restarts and shutdowns, when they happen, and when one is called off.");
+            DiscordOnline = cfg.Bind("5 - Discord", "DiscordOnline", true, "Post when the server is up. Turn it off if another mod already says so.");
+            DiscordSettings = cfg.Bind("5 - Discord", "DiscordSettings", false, "Post when a setting is changed from outside (Watchy McRealmface): which one, from what to what.");
         }
 
         private static ConfigEntry<T> S<T>(ConfigFile cfg, ConfigSync sync, string section, string key, T def, string desc)

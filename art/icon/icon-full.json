@@ -1,0 +1,16 @@
+{
+  "batch": "redo1",
+  "subject": "icon-boot-hammer-b-v2",
+  "seed": 23,
+  "prompt": "Bold cartoon sticker logo for a Viking game mod, cheerful menace: hand-painted, a thick dark outline around one bold silhouette that still reads at a small size, earthy Norse palette of iron grey, weathered brown leather and old gold with one bright glowing red accent, soft painted shading, centred on a plain flat white background with nothing else around it. The only text in the picture is the single word \"REBOOT\" on the button. No other text, no labels, no frame, no border. A stocky cartoon Viking with bright fiery red hair and a big bright fiery red braided beard, in a horned iron helmet, waist up, grinning fiercely, holding one giant old leather Viking boot high over his head by its tall shaft with both fists, about to slam it down. The boot is unmistakably a boot, seen from the side: tall fur-trimmed shaft, laced front, clear heel, long foot with a rounded toe, thick sole with iron hobnails. In front of him stands a wide wooden tree stump. On top of the stump sits one huge round glossy red push button, tilted toward the viewer, with the word \"REBOOT\" in big bold white capital letters across its face. Set into the front of the stump is one big round brass pressure gauge, its needle jammed all the way over in the red overload zone, its glass cracked, steam and sparks bursting out, and a messy tangle of floppy noodle-like cables spilling out of the stump around the gauge.",
+  "width": 768,
+  "height": 768,
+  "steps": 16,
+  "cfg_scale": 1.0,
+  "seconds": 11.9,
+  "model": "FLUX klein Q8_0 + flux2 VAE, Qwen3-VL-4B text encoder",
+  "sampler": "euler",
+  "tool": "stable-diffusion.cpp sd-server (CUDA, RTX 4070 Laptop)",
+  "date": "2026-12-09",
+  "edited": "gauge face painted by hand (needle past the red); the word REBOOT taken off and set again by hand, turned 150 degrees to face him; white ground cut away for the 256 x 256 package icon"
+}

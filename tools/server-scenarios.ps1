@@ -9,6 +9,8 @@
 #   empty    MaxUptimeHours 0.01, EmptyMinutes 2                  -> verdict "due (...), empty for N of 2 min" first; restarts only after 2 min
 #   daily    DailyTimes = now + 3 min, nobody on                  -> planned, and done at once because nobody is on
 #   guard    MaxUptimeHours 0.005, MinUptimeMinutes 2             -> no restart for 2 min ("not due" verdicts), then restarts
+#   control  0.2.0: a leftover shutdown request, settings on request, the Discord webhook, a shutdown that ends with code 0
+#   upgrade  the last release's DLL makes a world and a config; this DLL then loads both (release gate step 10)
 #   a2s      restarter off                                        -> the Steam query port answers with the mod's rb_* rules
 # Not here (need a player on): the warnings on screen, a planned restart waiting for warnings, restart-cancel.txt, the player list.
 # Exit 0 PASS, 1 FAIL, 4 NOT ASSESSED, 2/3 could not run.
@@ -41,13 +43,14 @@ $results = New-Object System.Collections.Generic.List[string]
 function Note($ok, $text) { $line = '{0}  {1}' -f $(if ($ok) { 'PASS' } else { 'FAIL' }), $text; $results.Add($line); Write-Output $line }
 function NotA($text) { $line = "NOT ASSESSED  $text"; $results.Add($line); Write-Output $line }
 
-function Start-Scenario($name, $cfg, [string[]]$Extra = @('-public', '0')) {
+function Start-Scenario($name, $cfg, [string[]]$Extra = @('-public', '0'), [hashtable]$Left = @{}, [string]$With = $Dll, [switch]$Again) {
   $out = "$Run\$name"; $prof = "$out\profile"
   foreach ($d in 'BepInEx\plugins\Wubarrk-RebootyMcRealmface', 'BepInEx\patchers', 'BepInEx\config') { New-Item -ItemType Directory -Force "$prof\$d" | Out-Null }
-  Copy-Item "$Pack\BepInEx\core" "$prof\BepInEx\" -Recurse
+  if (-not (Test-Path "$prof\BepInEx\core")) { Copy-Item "$Pack\BepInEx\core" "$prof\BepInEx\" -Recurse }
   Copy-Item "$Pack\BepInEx\config\BepInEx.cfg" "$prof\BepInEx\config\"
-  Copy-Item $Dll, ($Dll -replace '\.dll$', '.pdb') "$prof\BepInEx\plugins\Wubarrk-RebootyMcRealmface\"
-  [IO.File]::WriteAllText("$prof\BepInEx\config\wubarrk.rebootymcrealmface.cfg", "[1 - General]`nServerName = Rebooty $name`n[2 - Status]`nStatusIntervalSeconds = 5`n" + $cfg, $utf8)
+  Copy-Item $With, ($With -replace '\.dll$', '.pdb') "$prof\BepInEx\plugins\Wubarrk-RebootyMcRealmface\"
+  if (-not $Again) { [IO.File]::WriteAllText("$prof\BepInEx\config\wubarrk.rebootymcrealmface.cfg", "[1 - General]`nServerName = Rebooty $name`n[2 - Status]`nStatusIntervalSeconds = 5`n" + $cfg, $utf8) }
+  if ($Left.Count) { New-Item -ItemType Directory -Force "$prof\BepInEx\config\RebootyMcRealmface" | Out-Null; foreach ($k in $Left.Keys) { [IO.File]::WriteAllText("$prof\BepInEx\config\RebootyMcRealmface\$k", $Left[$k], $utf8) } }
   $used = @(Get-NetUDPEndpoint -ErrorAction SilentlyContinue | ForEach-Object LocalPort)
   $port = @(2584, 2586, 2588, 2590) | Where-Object { $used -notcontains $_ -and $used -notcontains ($_ + 1) } | Select-Object -First 1
   $env:SteamAppId = '892970'
@@ -142,8 +145,100 @@ if (Want 'guard') {
   Stop-Scenario $s
 }
 
-# ---- a2s
-if (Want 'a2s') {
+# ---- control (0.2.0): what Watchy McRealmface may ask for, on one boot
+if (Want 'control') {
+  $hookPort = 28471; $hookOut = "$Run\control-webhook.txt"; $hookUrl = "http://127.0.0.1:$hookPort/hook-secret-9f3"
+  $hook = Start-Process python -ArgumentList @('-X', 'utf8', '-I', "`"$Mod\tools\webhook_temp.py`"", "$hookPort", "`"$hookOut`"") -PassThru -WindowStyle Hidden
+  $s = Start-Scenario 'control' "[3 - Restarter]`nRestarterEnabled = false`nExitCode = $Exit`n[5 - Discord]`nDiscordWebhookUrl = $hookUrl`nDiscordSettings = true`n" @('-public', '0') @{ 'shutdown-request.txt' = '0' }
+  function Posts { if (Test-Path $hookOut) { @(Get-Content $hookOut -Encoding utf8) } else { @() } }
+  function Ask($id, $body) {   # drop a request, wait for the mod's answer to that id
+    [IO.File]::WriteAllText("$($s.Folder)\settings-request.txt", "id = $id`n$body", $utf8)
+    for ($i = 0; $i -lt 20; $i++) { Start-Sleep 1; $r = (Status $s).settingsResult; if ($r -and $r.id -eq $id) { return $r } }
+    return $null
+  }
+  function Dial($key) { ((Status $s).settings | Where-Object { $_.key -eq $key }).value }
+  $cfgPath = "$($s.Prof)\BepInEx\config\wubarrk.rebootymcrealmface.cfg"
+  if (-not $s.Up) { NotA 'control: the server never came up' } else {
+    Start-Sleep 15
+    Note ((-not $s.P.HasExited) -and -not (Test-Path "$($s.Folder)\shutdown-request.txt") -and (Has $s 'shutdown-request.txt was there before this start: thrown away')) 'control: a shutdown request left over from before the start is thrown away, the server stays up'
+    $st = Status $s
+    Note (($st.can -join ',') -eq 'restart,shutdown,settings') "control: the status says what may be asked ($($st.can -join ', '))"
+    Note (@($st.settings).Count -eq 14 -and @($st.settings | Where-Object { -not $_.help }).Count -eq 0) "control: the status lists the settings with their help ($(@($st.settings).Count) of 14)"
+    Note (@(Posts | Where-Object { $_ -match 'is up' -and $_ -match '"allowed_mentions":\{"parse":\[\]\}' }).Count -eq 1) 'control: Discord is told once that the server is up, with every mention switched off'
+    $r = Ask 't1' "RestarterEnabled = true`nMaxUptimeHours = 48`nMaxMemoryGB = 12`nDailyTimes = 04:00,16:30"
+    $cfg = Get-Content $cfgPath -Encoding utf8
+    Note ($r.ok -and @($r.changed).Count -eq 4 -and (Dial 'MaxUptimeHours') -eq '48' -and (Dial 'MaxMemoryGB') -eq '12' -and $cfg -contains 'MaxUptimeHours = 48' -and $cfg -contains 'DailyTimes = 04:00,16:30') "control: four settings are changed, shown in the status and saved in the config ($(@($r.changed) -join '; '))"
+    Start-Sleep 7
+    Note ((Status $s).verdict -match 'up 0\.\d h of 48 h, using \d+\.\d GB of 12 GB') "control: the restarter works by the new values ('$((Status $s).verdict)')"
+    Note (-not (Has $s 'config file changed on disk')) "control: the mod does not take its own save for somebody's edit"
+    $r = Ask 't2' "EmptyMinutes = 20`nMaxUptimeHours = 5000"
+    Note ($r -and -not $r.ok -and @($r.changed).Count -eq 0 -and (Dial 'EmptyMinutes') -eq '30' -and (Dial 'MaxUptimeHours') -eq '48') "control: one value out of range refuses the whole request ($(@($r.refused) -join '; '))"
+    $r = Ask 't3' "ExitCode = 0`nRequestFileEnabled = false`nServerName = x`nMaxUptimeHours = NaN`nDailyTimes = 25:00`nWarnMinutes = 0`nDiscordWebhookUrl = https://example.com/api/webhooks/123456/abcdefghijkl"
+    Note ($r -and -not $r.ok -and @($r.refused).Count -eq 7 -and (Dial 'DiscordWebhookUrl') -eq 'set') "control: what may not be changed, and nonsense, is refused line by line ($(@($r.refused).Count) of 7)"
+    # a hand edit not yet read, and a request at the same moment: neither may undo the other
+    [IO.File]::WriteAllText($cfgPath, ([IO.File]::ReadAllText($cfgPath) -replace '(?m)^MinUptimeMinutes = .*$', 'MinUptimeMinutes = 21'), $utf8)
+    $r = Ask 't4' 'EmptyMinutes = 31'
+    $cfg = Get-Content $cfgPath -Encoding utf8
+    Note ($r.ok -and $cfg -contains 'MinUptimeMinutes = 21' -and $cfg -contains 'EmptyMinutes = 31') 'control: a hand edit made at the same moment as a request survives it, and so does the request'
+    # a request still on its way: first an empty file, then half of it, then all of it, as a slow upload would look
+    $rf = "$($s.Folder)\settings-request.txt"
+    [IO.File]::WriteAllText($rf, '', $utf8); Start-Sleep -Milliseconds 1500; $early = -not (Test-Path $rf)
+    [IO.File]::WriteAllText($rf, "id = t4b`nMaxWaitHours = 1", $utf8); Start-Sleep -Milliseconds 300; [IO.File]::WriteAllText($rf, "id = t4b`nMaxWaitHours = 12", $utf8)
+    $r = $null; for ($i = 0; $i -lt 20 -and $r.id -ne 't4b'; $i++) { Start-Sleep 1; $r = (Status $s).settingsResult }
+    Note ((-not $early) -and $r.ok -and (Dial 'MaxWaitHours') -eq '12') "control: a request is taken only once it has arrived whole (MaxWaitHours $(Dial 'MaxWaitHours'), sent 1 then 12)"
+    $r = Ask 't5' 'test-discord = true'
+    Start-Sleep 2
+    Note ($r.ok -and @(Posts | Where-Object { $_ -match 'Test message from' }).Count -eq 1) 'control: the test post reaches the webhook'
+    Note (@(Posts | Where-Object { $_ -match 'Settings changed on' -and $_ -match 'MaxUptimeHours: 12 -> 48' }).Count -eq 1) 'control: changed settings are posted, with the old and the new value'
+    $secretSeen = @(Lines $s | Where-Object { $_ -match 'hook-secret' }).Count + @(Select-String -Path $s.Status -Pattern 'hook-secret').Count
+    Note ($secretSeen -eq 0) 'control: the webhook address is in neither the log nor the status file'
+    # a webhook mistyped by hand: one warning, without the address; then put right again
+    $good = [IO.File]::ReadAllText($cfgPath)
+    [IO.File]::WriteAllText($cfgPath, ($good -replace '(?m)^DiscordWebhookUrl = .*$', 'DiscordWebhookUrl = https://discord.example/mistyped-5521'), $utf8)
+    Start-Sleep 7; $r = Ask 't6' 'test-discord = true'; $r = Ask 't7' 'test-discord = true'
+    $told = @(Lines $s | Where-Object { $_ -match 'DiscordWebhookUrl is not a Discord webhook address' }).Count
+    Note ($told -eq 1 -and -not (Has $s 'mistyped-5521')) "control: a mistyped webhook is warned about once, without showing it ($told time(s))"
+    [IO.File]::WriteAllText($cfgPath, $good, $utf8); Start-Sleep 7
+    [IO.File]::WriteAllText("$($s.Folder)\shutdown-request.txt", '0', $utf8)
+    $quit = Wait-Exit $s 60
+    Note ($quit -and $s.P.ExitCode -eq 0) "control: a shutdown request ends the server with code 0, not ExitCode $Exit (exit $($s.P.ExitCode))"
+    Note ((Has $s 'SHUTTING DOWN: requested by the admin') -and (Has $s '\[Restarter\] world saved')) 'control: and the world was saved first'
+    Note (@(Posts | Where-Object { $_ -match 'is shutting down now' }).Count -eq 1) 'control: the last Discord post leaves before the server does'
+    Note ((Errors $s) -eq 0 -and @(Lines $s | Where-Object { $_ -match '\[Warning.*\[Discord\]' }).Count -eq 1) 'control: 0 error lines naming the mod, no Discord warning but the one provoked'
+  }
+  Stop-Scenario $s
+  Stop-Process -Id $hook.Id -Force -ErrorAction SilentlyContinue
+}
+
+# ---- upgrade: 0.1.0 (from its frozen release zip) writes the world and the config, this build loads them
+if (Want 'upgrade') {
+  $oldZip = "$Mod\HexiumDist\RebootyMcRealmface-v0.1.0.zip"; $oldDir = "$Run\old-release"
+  if (-not (Test-Path $oldZip)) { NotA 'upgrade: no 0.1.0 release zip' } else {
+    Expand-Archive $oldZip $oldDir -Force
+    $oldDll = (Get-ChildItem $oldDir -Recurse -Filter RebootyMcRealmface.dll | Select-Object -First 1).FullName
+    $s = Start-Scenario 'upgrade' "[3 - Restarter]`nRestarterEnabled = true`nMaxUptimeHours = 48`nMaxMemoryGB = 12`nExitCode = $Exit`n[4 - Messages]`nWarningLanguage = German`n" -With $oldDll
+    $was = Has $s 'RebootyMcRealmface 0\.1\.0 loaded'
+    Start-Sleep 12; Stop-Scenario $s
+    $cfgFile = "$($s.Prof)\BepInEx\config\wubarrk.rebootymcrealmface.cfg"
+    $isKey = '^[A-Za-z][^=#\[]*= ?'; $old = @(Get-Content $cfgFile -Encoding utf8 | Where-Object { $_ -match $isKey })
+    Copy-Item $s.Log "$($s.Out)\LogOutput-0.1.0.log"
+    $s = Start-Scenario 'upgrade' '' -Again
+    if (-not $s.Up) { NotA 'upgrade: the server never came up on the old world' } else {
+      Start-Sleep 15
+      $now = @(Get-Content $cfgFile -Encoding utf8); $lost = @($old | Where-Object { $now -notcontains $_ })
+      Note ($was -and (Has $s "RebootyMcRealmface $((Select-String "$Mod\Plugin.cs" -Pattern 'ModVersion = "([^"]+)"').Matches[0].Groups[1].Value) loaded")) 'upgrade: 0.1.0 ran first, then this build on the same world and config'
+      Note (@(Select-String -Path "$($s.Out)\console.log" -Pattern 'ZNet\.LoadWorld: Rebootyupgrade .*save number [1-9]').Count -ge 1) 'upgrade: the world 0.1.0 saved is read from disk'
+      Note ($old.Count -ge 20 -and $lost.Count -eq 0) "upgrade: all $($old.Count) settings of 0.1.0 keep their values (lost or changed: $($lost.Count)$(if ($lost.Count) { ': ' + $lost[0] }))"
+      Note ((Status $s).verdict -match 'of 48 h, using .* of 12 GB' -and $now -contains 'DiscordWebhookUrl = ') 'upgrade: the restarter runs by the old rules, the new settings are added with their defaults'
+      Note ((Errors $s) -eq 0) 'upgrade: 0 error lines naming the mod'
+    }
+    Stop-Scenario $s
+  }
+}
+
+# ---- a2s: only when named (-Only a2s). A -public 0 server answers no Steam query here (three runs, 8 and 9 December 2026), so this can only
+# end NOT ASSESSED; 'public' below proves the same claim on a server that does answer.
+if ($Only.Count -and (Want 'a2s')) {
   $s = Start-Scenario 'a2s' "[3 - Restarter]`nRestarterEnabled = false`nExitCode = $Exit`n"
   if (-not $s.Up) { NotA 'a2s: the server never came up' } else {
     Start-Sleep 25
@@ -163,7 +258,7 @@ if (Want 'a2s') {
       NotA "a2s: no A2S answer on localhost or the LAN address, ports $($s.Port + 1) and $($s.Port), from a -public 0 test server (the log says 'Steam game server initialized'). Whether a public server answers is not shown: needs a public test or the owner's own server"
     } else {
       Note $true "a2s: the query port $answered answered A2S_INFO"
-      Note ($rules -eq 5) "a2s: the mod's Steam rules are on the wire ($rules of 5: rb_up, rb_mem, rb_n, rb_rs, rb_v)"
+      Note ($rules -eq 6) "a2s: the mod's Steam rules are on the wire ($rules of 6: rb_up, rb_mem, rb_n, rb_rs, rb_sd, rb_v)"
     }
   }
   Stop-Scenario $s
@@ -188,7 +283,7 @@ if (Want 'public') {
     $rules = @($probe | Where-Object { $_ -match '^PASS  a2s rule' }).Count
     if (-not $info) { NotA "public: even a -public 1 server answered no A2S query on localhost" } else {
       Note $true 'public: a -public 1 server answered A2S_INFO'
-      Note ($rules -eq 5) "public: the mod's Steam rules are on the wire ($rules of 5: rb_up, rb_mem, rb_n, rb_rs, rb_v)"
+      Note ($rules -eq 6) "public: the mod's Steam rules are on the wire ($rules of 6: rb_up, rb_mem, rb_n, rb_rs, rb_sd, rb_v)"
       $w = App-Check 'public' @{ Kind = 'a2s'; Name = 'Rebooty public'; Address = "127.0.0.1:$($s.Port + 1)" }
       Note (@($w | Where-Object { $_ -match '^PASS  a2s .*state active.*upH \d' }).Count -eq 1) 'public: Watchy McRealmface reads the realm and the mod''s uptime from the Steam query'
     }
@@ -213,15 +308,39 @@ if (Want 'crossplay') {
   Stop-Scenario $s
 }
 
+# ---- lan: Watchy McRealmface reads the mod from the server's folder, changes a setting and shuts the server down, all through its files
+if (Want 'lan') {
+  if (-not (Test-Path $App)) { NotA 'lan: the app is missing' } else {
+    $s = Start-Scenario 'lan' "[3 - Restarter]`nRestarterEnabled = false`nExitCode = $Exit`n"
+    if (-not $s.Up) { NotA 'lan: the server never came up' } else {
+      Start-Sleep 15
+      $realm = @{ Kind = 'lan'; Name = 'Rebooty in a folder'; Address = $s.Prof }
+      $w = App-Check 'lan' $realm @('--set', 'MaxUptimeHours=36')
+      Note (@($w | Where-Object { $_ -match "^PASS  lan .*name 'Rebooty in a folder', state active" }).Count -eq 1) 'lan: Watchy McRealmface reads the status file from the folder'
+      Note (@($w | Where-Object { $_ -match '^PASS  lan .*settings: the server answered: MaxUptimeHours: 12 -> 36' }).Count -eq 1) 'lan: it changes a setting and reads the server''s answer back'
+      $w = App-Check 'lan2' $realm @('--set', 'MaxUptimeHours=9999')
+      Note (@($w | Where-Object { $_ -match '^FAIL  lan .*settings: the server refused: MaxUptimeHours: from 0 to 720' }).Count -eq 1) 'lan: it shows the server''s refusal'
+      $w = App-Check 'lan3' $realm @('--request-shutdown', '0')
+      $quit = Wait-Exit $s 60
+      Note ($quit -and $s.P.ExitCode -eq 0 -and (Has $s 'SHUTTING DOWN: requested by the admin')) "lan: the server shuts down on the request from Watchy (exit $($s.P.ExitCode))"
+    }
+    Stop-Scenario $s
+  }
+}
+
 # ---- ftp: Watchy McRealmface reads the status over FTP and sends a restart request, through a throwaway FTP server
 if (Want 'ftp') {
   $FtpPy = if ($env:REBOOTY_FTP_PYTHON) { $env:REBOOTY_FTP_PYTHON } else { "$env:TEMP\rebooty-ftp-venv\Scripts\python.exe" }   # a throwaway venv with pyftpdlib, made for the test
-  if (-not (Test-Path $FtpPy) -or -not (Test-Path $App)) { NotA 'ftp: the throwaway FTP server or the app is missing' } else {
+  $FtpTool = 'ftp_temp.py'
+  if (-not (Test-Path $FtpPy)) { $FtpPy = (Get-Command python).Source; $FtpTool = 'ftp_mini.py' }   # no venv: the stand-in that needs only Python itself
+  if (-not (Test-Path $App)) { NotA 'ftp: the app is missing' } else {
     $s = Start-Scenario 'ftp' "[3 - Restarter]`nRestarterEnabled = false`nExitCode = $Exit`n"
     if (-not $s.Up) { NotA 'ftp: the server never came up' } else {
-      $ftp = Start-Process $FtpPy -ArgumentList @('-I', "`"$Mod\tools\ftp_temp.py`"", "`"$($s.Prof)`"", '2121', 'rebooty', 'ftptest2121') -PassThru -WindowStyle Hidden
+      $ftp = Start-Process $FtpPy -ArgumentList @('-I', "`"$Mod\tools\$FtpTool`"", "`"$($s.Prof)`"", '2121', 'rebooty', 'ftptest2121') -PassThru -WindowStyle Hidden
       Start-Sleep 12
       $realm = @{ Kind = 'ftp'; Name = 'Rebooty over FTP'; Address = '127.0.0.1:2121'; User = 'rebooty'; Password = 'ftptest2121'; Path = '/BepInEx/config/RebootyMcRealmface/status.json'; Tls = $false }
+      $w = App-Check 'ftp-set' $realm @('--set', 'EmptyMinutes=25')
+      Note (@($w | Where-Object { $_ -match '^PASS  ftp .*settings: the server answered: EmptyMinutes: 30 -> 25' }).Count -eq 1) 'ftp: it changes a setting over FTP and reads the server''s answer back'
       $w = App-Check 'ftp' $realm @('--request-restart', '0')
       Note (@($w | Where-Object { $_ -match "^PASS  ftp .*name 'Rebooty over FTP', state active" }).Count -eq 1) 'ftp: Watchy McRealmface reads the status file over FTP'
       Note (@($w | Where-Object { $_ -match '^PASS  ftp .*restart request for 0 min sent' }).Count -eq 1) 'ftp: it sends restart-request.txt over FTP'

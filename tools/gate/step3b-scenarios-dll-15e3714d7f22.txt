@@ -1,0 +1,65 @@
+date 2026-12-09 11:18:07; RebootyMcRealmface DLL sha256 15e3714d7f2239504151bc635d73cf1e9d86088c359320bf924741016ebc3d30
+PASS  uptime: the server restarted itself within 180 s (exit 3)
+PASS  uptime: the reason was the uptime rule ("RESTARTING: up ..., empty for ...")
+PASS  uptime: the world was saved first
+PASS  uptime: 0 error lines naming the mod
+PASS  memory: the server restarted itself within 120 s (exit 3)
+PASS  memory: the reason was the memory rule ("RESTARTING: using ... GB")
+PASS  empty: the status showed the empty countdown ('due (up 0.0 h), empty for 2 of 2 min')
+PASS  empty: then it restarted itself (exit 3)
+PASS  empty: only after 2 or more minutes empty ("empty for N min", N >= 2)
+PASS  daily: a DailyTimes restart (11:25) inside the warning lead was done (exit 3)
+PASS  daily: it was planned for 11:25 first
+PASS  daily: and done at once because nobody was on
+PASS  guard: no restart in the first 100 s although the uptime rule was due ('not due: up 0.0 h of 0 h, using 1.4 GB')
+PASS  guard: the status said 'not due' while the guard held
+PASS  guard: it restarted once the 2 minutes had passed (about 128 s after load, exit 3)
+PASS  control: a shutdown request left over from before the start is thrown away, the server stays up
+PASS  control: the status says what may be asked (restart, shutdown, settings)
+PASS  control: the status lists the settings with their help (14 of 14)
+PASS  control: Discord is told once that the server is up, with every mention switched off
+PASS  control: four settings are changed, shown in the status and saved in the config (RestarterEnabled: false -> true; MaxUptimeHours: 12 -> 48; MaxMemoryGB: 0 -> 12; DailyTimes: (empty) -> 04:00,16:30)
+PASS  control: the restarter works by the new values ('not due: up 0.0 h of 48 h, using 1.4 GB of 12 GB')
+PASS  control: the mod does not take its own save for somebody's edit
+PASS  control: one value out of range refuses the whole request (MaxUptimeHours: from 0 to 720)
+PASS  control: what may not be changed, and nonsense, is refused line by line (7 of 7)
+PASS  control: a hand edit made at the same moment as a request survives it, and so does the request
+PASS  control: a request is taken only once it has arrived whole (MaxWaitHours 12, sent 1 then 12)
+PASS  control: the test post reaches the webhook
+PASS  control: changed settings are posted, with the old and the new value
+PASS  control: the webhook address is in neither the log nor the status file
+PASS  control: a mistyped webhook is warned about once, without showing it (1 time(s))
+PASS  control: a shutdown request ends the server with code 0, not ExitCode 3 (exit 0)
+PASS  control: and the world was saved first
+PASS  control: the last Discord post leaves before the server does
+PASS  control: 0 error lines naming the mod, no Discord warning but the one provoked
+      asked port 2585 on localhost: FAIL  a2s info: timed out
+      asked port 2584 on localhost: FAIL  a2s info: timed out
+      asked port 2585 on the LAN address: FAIL  a2s info: timed out
+      asked port 2584 on the LAN address: FAIL  a2s info: timed out
+NOT ASSESSED  a2s: no A2S answer on localhost or the LAN address, ports 2585 and 2584, from a -public 0 test server (the log says 'Steam game server initialized'). Whether a public server answers is not shown: needs a public test or the owner's own server
+      PASS  a2s info answered: name 'Rebootypublic', 0 player(s)
+            rules: 6 in all; the mod's: {'rb_mem': '1.4', 'rb_n': '0', 'rb_rs': '-1', 'rb_sd': '0', 'rb_up': '0.0', 'rb_v': '0.2.0'}
+      PASS  a2s rule rb_up present (0.0)
+      PASS  a2s rule rb_mem present (1.4)
+      PASS  a2s rule rb_n present (0)
+      PASS  a2s rule rb_rs present (-1)
+      PASS  a2s rule rb_sd present (0)
+      PASS  a2s rule rb_v present (0.2.0)
+PASS  public: a -public 1 server answered A2S_INFO
+PASS  public: the mod's Steam rules are on the wire (6 of 6: rb_up, rb_mem, rb_n, rb_rs, rb_sd, rb_v)
+PASS  public: Watchy McRealmface reads the realm and the mod's uptime from the Steam query
+PASS  crossplay: status.json is written on a crossplay server (PlayFab seen in the log)
+      a2s on crossplay: FAIL  a2s info: timed out
+PASS  crossplay: a request restarts a crossplay server (exit 3)
+PASS  lan: Watchy McRealmface reads the status file from the folder
+PASS  lan: it changes a setting and reads the server's answer back
+PASS  lan: it shows the server's refusal
+PASS  lan: the server shuts down on the request from Watchy (exit 0)
+PASS  ftp: it changes a setting over FTP and reads the server's answer back
+PASS  ftp: Watchy McRealmface reads the status file over FTP
+PASS  ftp: it sends restart-request.txt over FTP
+PASS  ftp: the server restarts on the request sent over FTP (exit 3)
+PASS  registry HKCU\Software\IronGate exactly as before
+==== VERDICT: NOT ASSESSED  (0 failed, 1 not assessed, of 49 checks; DLL 15e3714d7f22)
+results: %USERPROFILE%\valheim-testbed\autotest-rebooty\scenarios-20261209-111807\results.txt
