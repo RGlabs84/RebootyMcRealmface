@@ -6,6 +6,7 @@
 **Files in progress:** none. Restarter.cs shows modified in git: line endings only (LF, as built); leave it, a CRLF copy builds a different hash.
 **Store page:** README schema v4.1 (companion pictures: the Watchy McRealmface app's three notifications, pinned to the app's v1.2.1 tag; live check 3 of 3).
 **Repo:** public main is one clean commit (older history kept on the local-only branch private-history: it holds the user folder in old paths; never push it).
+**For the next version (Brain rulings, 2026-12-08, after 0.1.0 shipped):** companion pictures have no height limit now (960 px wide and 350 KB a file stay): the widget cards can join, but they are 378 to 446 KB, so compress them (no resizing), and scale the Realms window 1120 -> 960 wide; each new file must be in an app release tag. In-game captures are 1920x1080 on every page, and Autotester v2.2 runs the client at 1920 x 1080: set run-client.ps1's window before its next run.
 **Open questions for the owner:** none.
 <!-- /CHECKPOINT -->
 
