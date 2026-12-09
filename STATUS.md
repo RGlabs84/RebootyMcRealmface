@@ -1,16 +1,19 @@
 <!-- CHECKPOINT -->
-**Updated:** 2026-12-09. **0.2.0 RELEASED** on Thunderstore, Hexium and GitHub (tag v0.2.0; zip sha256 4f6ed72a8d90, DLL 15e3714d7f22), carrying the
-signed Watchy McRealmface 1.3.0 (its tag v1.3.0, zip sha256 8378a5e28d37). Never rebuild or re-upload it.
-**What 0.2.0 added:** `shutdown-request.txt` (code 0, stays down), `settings-request.txt` (Adjust.cs: all or none, answers in status.json), a Discord
-webhook per server (Discord.cs; secret: never synced, logged or in the status), Steam rule `rb_sd`, a new icon (art/icon/PICKS.md).
-**Gate (SSRG v1.3) on DLL 15e3714d7f22:** build 0/0; refcheck client + server OK; words 582 of 582; smoke 20 of 20; scenarios 48 of 49 (the 49th,
-a2s on a -public 0 server, cannot be answered and is opt-in); client runs 30 of 30 and 32 of 32; upgrade from 0.1.0 6 of 6; design check 28 of 28;
-manifest 5 of 5; badges 26 of 26; pictures live 6 of 6. Served: Thunderstore 8 of 8, GitHub same zip, Hexium 7 of 8 (manifest rewritten).
-**Real Discord:** test posts sent from Watchy arrived (owner, 2026-12-09). **Not tested:** a rented host leaving a server down after a shutdown; the Manage window clicked through by hand.
-**Next step:** none planned. Ideas wait in the Watchy repository's TODO.md.
-**Blocked on:** nothing.
+**Updated:** 2026-12-09. **0.2.1 RELEASED** on Thunderstore, Hexium and GitHub (tag v0.2.1; zip sha256 678d56fa0511, DLL 4f6d6c2fd761), carrying the
+signed Watchy McRealmface 1.3.2 (zip sha256 5cb5e911d78d). Never rebuild or re-upload it.
+**Why 0.2.1:** the widget's installer turned on start with Windows by itself, which Thunderstore does not accept: off by default now. The widget's
+crash on Exit (started in the tray, window never opened) is fixed too. The server mod works as in 0.2.0, so servers on 0.2.0 can stay.
+**Thunderstore:** the listing still said `review_status: rejected` right after the 0.2.1 upload; it may need a moderator's second look.
+**Gate (SSRG v1.3) on DLL 4f6d6c2fd761:** build, refcheck client + server OK; words OK; smoke 20 of 20; scenarios 48 of 49, the upgrade check
+then run by itself 6 of 6; client runs 30 of 30 and 32 of 32; design check 28 of 28; badges 26 of 26; pictures live 6 of 6.
+Served: Thunderstore 8 of 8, GitHub same zip, Hexium 7 of 8 (manifest rewritten).
+**Trap:** `tools/fold.py` deletes every older release zip in HexiumDist, and the upgrade check needs RebootyMcRealmface-v0.1.0.zip there: fetch it
+from the v0.1.0 GitHub release before running the scenarios.
+**Real Discord:** test posts sent from the widget arrived (owner, 2026-12-09). **Not tested:** a rented host leaving a server down after a shutdown.
+**Next step:** the owner asks Thunderstore for another look if the rejection stays.
+**Blocked on:** nothing here.
 **Repo:** public main is clean (older history on the local-only branch private-history: never push it). This file is public: no server
-names, machines or paths in it. `Restarter.cs` still has a comment that names a machine: reword it with the next code change (it changes the DLL hash).
+names, machines or paths in it.
 **Open questions for the owner:** none.
 <!-- /CHECKPOINT -->
 
