@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- RebootyMcRealmface: a server-only Valheim mod. Writes a status file and Steam server rules for the Watchy McRealmface
+       widget, and restarts the server on a schedule, on uptime or on memory, with warnings in the admin's chosen language.
+       Template: SERVER SIDE ONLY\TortalPortal Lite\TortalPortalLite.csproj (server HintPaths, PathMap, PostBuild), with
+       ServerSync linked from libs-Tools the way StabbyMcStabface does it (never a private copy). -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>RebootyMcRealmface</AssemblyName>
+    <RootNamespace>RebootyMcRealmface</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <NoWarn>CS8600;CS8602;CS8603;CS8604;CS8618;CS8625;CS8632</NoWarn>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=RebootyMcRealmface,$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../libs-Tools'))=libs-Tools,$(NuGetPackageRoot)=nuget/</PathMap>
+    <DebugType>portable</DebugType>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <LibsTools Condition="'$(LibsTools)' == ''">$(MSBuildProjectDirectory)/../libs-Tools</LibsTools>
+  </PropertyGroup>
+
+  <Target Name="CheckLibsTools" BeforeTargets="Build">
+    <Error Condition="!Exists('$(LibsTools)/1.0/server/assembly_valheim.dll')" Text="libs-Tools not found at $(LibsTools): it must sit beside this project." />
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="$(LibsTools)/ServerSync.cs" Link="Shared/ServerSync.cs" />
+    <!-- the test driver and its tools never go into the mod's DLL -->
+    <Compile Remove="tools/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+    <Reference Include="0Harmony"><HintPath>$(LibsTools)\0Harmony.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(LibsTools)\BepInEx.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="assembly_valheim"><HintPath>$(LibsTools)\1.0\server\assembly_valheim.dll</HintPath><Publicize>true</Publicize><Private>False</Private></Reference>
+    <Reference Include="assembly_utils"><HintPath>$(LibsTools)\1.0\server\assembly_utils.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(LibsTools)\1.0\server\UnityEngine.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(LibsTools)\1.0\server\UnityEngine.CoreModule.dll</HintPath><Private>False</Private></Reference>
+    <!-- ServerSync.cs's client-side mismatch popup touches these -->
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(LibsTools)\1.0\server\Unity.TextMeshPro.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(LibsTools)\1.0\server\UnityEngine.UI.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Splatform"><HintPath>$(LibsTools)\1.0\server\Splatform.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <MakeDir Directories="$(ProjectDir)HexiumDist\plugins" />
+    <!-- the DLL and its matching PDB (studio rule 2026-11-20: every package ships the PDB that matches its DLL) -->
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ProjectDir)HexiumDist\plugins" />
+  </Target>
+
+</Project>

@@ -1,0 +1,113 @@
+==== step 1 build
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  RebootyMcRealmface -> %USERPROFILE%\WubarrkCODING\ValheimMods\RebootyMcRealmface\bin\Release\net472\RebootyMcRealmface.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.17
+DLL sha256 20785446a13d8a6cf4b7d17547e785f5eb82c88af0e3b4b1c409a9c8a67d7dfd
+match: RebootyMcRealmface.dll <-> RebootyMcRealmface.pdb id dae56e86-3746-42ec-b7c4-9a58bb101564 (DLL records 'RebootyMcRealmface\obj\Release\net472\RebootyMcRealmface.pdb')
+==== step 2 refcheck server
+refcheck: RebootyMcRealmface.dll  (0.1.0.0)
+refs: C:\Program Files (x86)\Steam\steamapps\common\Valheim dedicated server\valheim_server_Data\Managed ; %USERPROFILE%\WubarrkCODING\ValheimMods\libs-Tools ; %USERPROFILE%\WubarrkCODING\ValheimMods\RebootyMcRealmface\HexiumDist\plugins
+checked 1109 references, 12 Harmony targets (0 dynamic)
+
+RESULT: OK
+==== step 3 refcheck client
+refcheck: RebootyMcRealmface.dll  (0.1.0.0)
+refs: C:\Program Files (x86)\Steam\steamapps\common\Valheim\valheim_Data\Managed ; %USERPROFILE%\WubarrkCODING\ValheimMods\libs-Tools ; %USERPROFILE%\WubarrkCODING\ValheimMods\RebootyMcRealmface\HexiumDist\plugins
+checked 1109 references, 12 Harmony targets (0 dynamic)
+
+RESULT: OK
+==== step 4 9L words
+PASS  9L words: 0 failed of 131 checks (10 languages x 3 messages)
+RESULT: PASS, 0 failed of 131 checks (10 languages x 3 messages)
+==== step 5 driver build
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  RebootyAutoTest -> %USERPROFILE%\WubarrkCODING\ValheimMods\RebootyMcRealmface\tools\rebooty-autotest\bin\RebootyAutoTest.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.58
+==== step 6 server smoke
+[Info   :RebootyMcRealmface] [Restarter] RESTARTING: requested by the admin
+[Info   :RebootyMcRealmface] [Told everyone] Der Server startet jetzt neu. Die Welt ist gespeichert. Gleich geht es weiter!
+[Info   :RebootyMcRealmface] [Restarter] world saved
+[Info   :RebootyMcRealmface] [Restarter] quitting with exit code 3 for the host to start the server again
+==== 14 error / exception line(s), 0 naming RebootyMcRealmface
+  2x [Error  : Unity Log] AsyncResourceUpload failed.
+  2x [Error  : Unity Log] This custom render path shader needs to have at least 1 passes.
+  1x [Error  : Unity Log] Could not find material Hidden/VideoDecode. Make sure the Video shaders are included in your build, in the Built-in Shader Settings section of the Graphics Settings.
+  1x [Error  : Unity Log] Could not find video decode shader pass YCbCr_To_RGB1 in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass YCbCrA_To_RGBAFull in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass YCbCrA_To_RGBA in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass Flip_RGBA_To_RGBA in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass Flip_RGBASplit_To_RGBA in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass Flip_NV12_To_RGB1 in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass Flip_NV12_To_RGBA in shader <not found>
+  1x [Error  : Unity Log] Could not find material Hidden/VideoComposite. Make sure the Video shaders are included in your build, in the Built-in Shader Settings section of the Graphics Settings.
+  1x [Error  : Unity Log] Could not find video decode shader pass Default in shader <not found>
+PASS  RebootyMcRealmface 0.1.0 loaded
+PASS  status.json written and parses ()
+PASS  status: schema 1, source RebootyMcRealmface, beat 5 s
+PASS  status: the realm 'Rebooty Smoke', active, 0 players, who = []
+PASS  status: uptime 0.01 h, memory 1.38 GB, peak 1.38 GB are real numbers
+PASS  status: restarter verdict 'not due: up 0.0 h of 12 h, using 1.4 GB'
+PASS  status: limits upH 12, idleMin 30
+PASS  Steam rules: the mod looked for SteamGameServer.SetKeyValue (A2S itself NOT ASSESSED here)
+PASS  request taken: restart-request.txt deleted
+PASS  log: RESTARTING: requested by the admin
+PASS  9L: everyone told in the admin's language (WarningLanguage = German)
+PASS  9L: no English text sent while German is set
+PASS  log: world saved
+PASS  a finished world save (_main.N.ok) after the request (10:56:50 vs request 10:56:46)
+PASS  the server quit by itself within 90 s
+PASS  exit code 3 = the configured 3
+PASS  last status says deactivating, restarting now (deactivating: restarting now: requested by the admin)
+PASS  0 error / exception lines naming the mod (0; 14 other)
+PASS  registry HKCU\Software\IronGate exactly as before
+PASS  registry: no player setting written (only Unity session bookkeeping)
+==== VERDICT: PASS  (0 failed of 20 checks; ready=True)
+     not covered: a player joining (warnings on screen), A2S_RULES on the wire, a host that restarts the process
+all output: %USERPROFILE%\valheim-testbed\autotest-rebooty\server-20261208-105549
+==== step 7 server scenarios
+date 2026-12-08 11:01:21; RebootyMcRealmface DLL sha256 20785446a13d8a6cf4b7d17547e785f5eb82c88af0e3b4b1c409a9c8a67d7dfd
+PASS  uptime: the server restarted itself within 180 s (exit 3)
+PASS  uptime: the reason was the uptime rule ("RESTARTING: up ..., empty for ...")
+PASS  uptime: the world was saved first
+PASS  uptime: 0 error lines naming the mod
+PASS  memory: the server restarted itself within 120 s (exit 3)
+PASS  memory: the reason was the memory rule ("RESTARTING: using ... GB")
+PASS  empty: the status showed the empty countdown ('due (up 0.0 h), empty for 2 of 2 min')
+PASS  empty: then it restarted itself (exit 3)
+PASS  empty: only after 2 or more minutes empty ("empty for N min", N >= 2)
+PASS  daily: a DailyTimes restart (11:08) inside the warning lead was done (exit 3)
+PASS  daily: it was planned for 11:08 first
+PASS  daily: and done at once because nobody was on
+PASS  guard: no restart in the first 100 s although the uptime rule was due ('not due: up 0.0 h of 0 h, using 1.4 GB')
+PASS  guard: the status said 'not due' while the guard held
+PASS  guard: it restarted once the 2 minutes had passed (about 127 s after load, exit 3)
+      asked port 2585 on localhost: FAIL  a2s info: timed out
+      asked port 2584 on localhost: FAIL  a2s info: timed out
+      asked port 2585 on the LAN address: FAIL  a2s info: timed out
+      asked port 2584 on the LAN address: FAIL  a2s info: timed out
+NOT ASSESSED  a2s: no A2S answer on localhost or the LAN address, ports 2585 and 2584, from a -public 0 test server (the log says 'Steam game server initialized'). Whether a public server answers is not shown: needs a public test or the owner's own server
+PASS  registry HKCU\Software\IronGate exactly as before
+==== VERDICT: NOT ASSESSED  (0 failed, 1 not assessed, of 17 checks; DLL 20785446a13d)
+results: %USERPROFILE%\valheim-testbed\autotest-rebooty\scenarios-20261208-110121\results.txt
+==== CHAIN stopped at step 7
+step 1 build: exit 0
+step 2 refcheck server: exit 0
+step 3 refcheck client: exit 0
+step 4 9L words: exit 0
+step 5 driver build: exit 0
+step 6 server smoke: exit 0
+step 7 server scenarios: exit 4
+
+[exited with code 1]

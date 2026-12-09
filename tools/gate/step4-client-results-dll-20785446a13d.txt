@@ -1,0 +1,27 @@
+RebootyAutoTest: 25 pass, 0 fail, 0 warn, 0 skip (phase end, 585 s)
+
+PASS  A  the client has no RebootyMcRealmface: server-only: the client carries only this driver
+PASS  A  the run's server is set: target set, server folder found
+PASS  A  log during phase A: no error or exception lines
+PASS  J  join: in the server's world after 13 s as Rebootytester
+PASS  J  log during phase J: no error or exception lines
+PASS  P  the status counts this player: players 1, who [{"name":"Rebootytester","platform":"PC"}]
+PASS  P  the status names this player: name 'Rebootytester', want 'Rebootytester'
+PASS  P  the status gives the platform: platform 'PC' (a Steam client is PC)
+PASS  P  log during phase P: no error or exception lines
+PASS  H  a due restart waits while a player is on: verdict 'due (up 0.1 h), 1 player(s) online'
+PASS  H  no restart in the next 60 s with this player on: still on, verdict 'due (up 0.1 h), 1 player(s) online'
+PASS  H  no warning while it only waits: no centre message
+PASS  H  log during phase H: no error or exception lines
+PASS  W  the status shows the planned restart: verdict 'planned restart at 12:00 (in 2 min): requested by the admin', restartInMin 2
+PASS  W  this player is warned with the time really left: centre message 'Server restart in 2 minutes.', want 'Server restart in 2 minutes.'
+PASS  W  log during phase W: no error or exception lines
+PASS  C  the plan is called off: verdict 'due (up 0.1 h), 1 player(s) online'
+PASS  C  no restart in the 150 s after (past the cancelled time): still on, verdict 'due (up 0.1 h), 1 player(s) online'
+PASS  C  no more warnings after the cancel: no centre message
+PASS  C  log during phase C: no error or exception lines
+PASS  R  the one-minute warning reaches this player: Server restart in 1 minute. Find a safe spot!
+PASS  R  "restarting now" reaches this player: Server restart in 1 minute. Find a safe spot! | Server restarting now. The world is saved. Back in a moment!
+PASS  R  then the server goes: disconnected 34 s after the last warning
+PASS  R  log during phase R: no error or exception lines
+PASS  end  log over the whole run: no error or exception lines

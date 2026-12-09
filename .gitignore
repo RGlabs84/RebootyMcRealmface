@@ -1,0 +1,6 @@
+bin/
+obj/
+*.zip
+__pycache__/
+HexiumDist/plugins/
+!HexiumDist/WatchyMcRealmface/*.zip

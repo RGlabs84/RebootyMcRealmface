@@ -1,0 +1,9 @@
+PASS  public: a -public 1 server answered A2S_INFO
+PASS  public: the mod's Steam rules are on the wire (5 of 5: rb_up, rb_mem, rb_n, rb_rs, rb_v)
+PASS  public: Watchy McRealmface reads the realm and the mod's uptime from the Steam query
+PASS  crossplay: status.json is written on a crossplay server (PlayFab seen in the log)
+PASS  crossplay: a request restarts a crossplay server (exit 3)
+PASS  ftp: Watchy McRealmface reads the status file over FTP
+PASS  ftp: it sends restart-request.txt over FTP
+PASS  ftp: the server restarts on the request sent over FTP (exit 3)
+PASS  registry HKCU\Software\IronGate exactly as before

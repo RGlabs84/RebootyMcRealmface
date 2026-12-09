@@ -1,0 +1,2 @@
+PASS  9L words: 0 failed of 131 checks (10 languages x 3 messages)
+RESULT: PASS, 0 failed of 131 checks (10 languages x 3 messages)

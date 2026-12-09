@@ -1,0 +1,30 @@
+==== server smoke
+date 2026-12-08 09:46:29; RebootyMcRealmface 0.1.0 sha256 0db19388f6ac7fdcd4354a0a7b0cb558c9c5117313494ff086c073ef2a33e4cf; port 2584
+smoke: server pid 13868, port 2584, waiting up to 300s
+smoke: server up after ~30 s; letting it run 20 s
+==== status.json while running
+==== RebootyMcRealmface lines (BepInEx log)
+==== 14 error / exception line(s), 0 naming RebootyMcRealmface
+PASS  RebootyMcRealmface 0.1.0 loaded
+PASS  status.json written and parses ()
+PASS  status: schema 1, source RebootyMcRealmface, beat 5 s
+PASS  status: the realm 'Rebooty Smoke', active, 0 players, who = []
+PASS  status: uptime 0.01 h, memory 1.38 GB, peak 1.38 GB are real numbers
+PASS  status: restarter verdict 'not due: up 0.0 h of 12 h, using 1.4 GB'
+PASS  status: limits upH 12, idleMin 30
+PASS  Steam rules: the mod looked for SteamGameServer.SetKeyValue (A2S itself NOT ASSESSED here)
+PASS  request taken: restart-request.txt deleted
+PASS  log: RESTARTING: requested by the admin
+PASS  9L: everyone told in the admin's language (WarningLanguage = German)
+PASS  9L: no English text sent while German is set
+PASS  log: world saved
+PASS  a finished world save (_main.N.ok) after the request (09:47:24 vs request 09:47:19)
+PASS  the server quit by itself within 90 s
+PASS  exit code 3 = the configured 3
+PASS  last status says deactivating, restarting now (deactivating: restarting now: requested by the admin)
+PASS  0 error / exception lines naming the mod (0; 14 other)
+PASS  registry HKCU\Software\IronGate exactly as before
+PASS  registry: no player setting written (only Unity session bookkeeping)
+==== VERDICT: PASS  (0 failed of 20 checks; ready=True)
+
+[exited with code 0]

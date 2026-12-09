@@ -1,0 +1,24 @@
+date 2026-12-08 11:01:21; RebootyMcRealmface DLL sha256 20785446a13d8a6cf4b7d17547e785f5eb82c88af0e3b4b1c409a9c8a67d7dfd
+PASS  uptime: the server restarted itself within 180 s (exit 3)
+PASS  uptime: the reason was the uptime rule ("RESTARTING: up ..., empty for ...")
+PASS  uptime: the world was saved first
+PASS  uptime: 0 error lines naming the mod
+PASS  memory: the server restarted itself within 120 s (exit 3)
+PASS  memory: the reason was the memory rule ("RESTARTING: using ... GB")
+PASS  empty: the status showed the empty countdown ('due (up 0.0 h), empty for 2 of 2 min')
+PASS  empty: then it restarted itself (exit 3)
+PASS  empty: only after 2 or more minutes empty ("empty for N min", N >= 2)
+PASS  daily: a DailyTimes restart (11:08) inside the warning lead was done (exit 3)
+PASS  daily: it was planned for 11:08 first
+PASS  daily: and done at once because nobody was on
+PASS  guard: no restart in the first 100 s although the uptime rule was due ('not due: up 0.0 h of 0 h, using 1.4 GB')
+PASS  guard: the status said 'not due' while the guard held
+PASS  guard: it restarted once the 2 minutes had passed (about 127 s after load, exit 3)
+      asked port 2585 on localhost: FAIL  a2s info: timed out
+      asked port 2584 on localhost: FAIL  a2s info: timed out
+      asked port 2585 on the LAN address: FAIL  a2s info: timed out
+      asked port 2584 on the LAN address: FAIL  a2s info: timed out
+NOT ASSESSED  a2s: no A2S answer on localhost or the LAN address, ports 2585 and 2584, from a -public 0 test server (the log says 'Steam game server initialized'). Whether a public server answers is not shown: needs a public test or the owner's own server
+PASS  registry HKCU\Software\IronGate exactly as before
+==== VERDICT: NOT ASSESSED  (0 failed, 1 not assessed, of 17 checks; DLL 20785446a13d)
+results: %USERPROFILE%\valheim-testbed\autotest-rebooty\scenarios-20261208-110121\results.txt

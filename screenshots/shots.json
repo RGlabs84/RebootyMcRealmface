@@ -1,0 +1,1 @@
+{ "schema": 1, "no_visuals": { "kind": "server-only", "reason": "Runs on the dedicated server only. The only thing a player sees is the restart warning, sent as text through the game's own centre-screen message; the mod draws nothing itself." } }
