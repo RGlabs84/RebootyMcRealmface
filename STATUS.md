@@ -1,18 +1,16 @@
 <!-- CHECKPOINT -->
-**Updated:** 2026-12-09. 0.1.0 is the released version. 0.2.0 is built on branch `feature/0.2.0-realm-control`, in the release gate, NOT released;
-it goes out with Watchy McRealmface 1.3.0 (branch `feature/lan-realms` there).
-**What 0.2.0 adds (owner, 2026-12-09):** `shutdown-request.txt` (ends with code 0, stays down; a leftover one is thrown away at boot),
-`settings-request.txt` (Adjust.cs: the mod checks every value, all or none, answers in status.json), a Discord webhook per server (Discord.cs;
-secret: never synced, logged or in the status), Steam rule `rb_sd`. A request counts only once its file has arrived whole.
+**Updated:** 2026-12-09. **0.2.0 RELEASED** on Thunderstore, Hexium and GitHub (tag v0.2.0; zip sha256 4f6ed72a8d90, DLL 15e3714d7f22), carrying the
+signed Watchy McRealmface 1.3.0 (its tag v1.3.0, zip sha256 8378a5e28d37). Never rebuild or re-upload it.
+**What 0.2.0 added:** `shutdown-request.txt` (code 0, stays down), `settings-request.txt` (Adjust.cs: all or none, answers in status.json), a Discord
+webhook per server (Discord.cs; secret: never synced, logged or in the status), Steam rule `rb_sd`, a new icon (art/icon/PICKS.md).
 **Gate (SSRG v1.3) on DLL 15e3714d7f22:** build 0/0; refcheck client + server OK; words 582 of 582; smoke 20 of 20; scenarios 48 of 49 (the 49th,
-a2s on a -public 0 server, cannot be answered and is opt-in now; `public` proves it); client runs 30 of 30 (shutdown) and 32 of 32 (restart);
-upgrade from 0.1.0 6 of 6; design check 28 of 28. 7b picks read, 5 of 5, and applied: description A, website kept, three
-Watchy pictures approved, new icon (art/icon/PICKS.md). OPEN: 8 the fold (needs Watchy 1.3.0's signed release zip).
-**Next step:** on the owner's release go: release Watchy 1.3.0 (sign, zip, tag, GitHub), put its zip and hash in the package and shots.json, add the three approved pictures to README.src.md, fold, publish.
-**Blocked on:** the owner's release go ("Picks in, hold release", 2026-12-09).
-**Files in progress:** Restarter/Settings/StatusFile/Plugin/Words/SteamRules.cs, Adjust.cs + Discord.cs (new), tools/*, README.src.md, HexiumDist/*.
-**Repo:** public main is one clean commit (older history on the local-only branch private-history: never push it). This file is public: no server
-names, machines or paths in it.
+a2s on a -public 0 server, cannot be answered and is opt-in); client runs 30 of 30 and 32 of 32; upgrade from 0.1.0 6 of 6; design check 28 of 28;
+manifest 5 of 5; badges 26 of 26; pictures live 6 of 6. Served: Thunderstore 8 of 8, GitHub same zip, Hexium 7 of 8 (manifest rewritten).
+**Not tested:** a post to the real Discord; a rented host leaving a server down after a shutdown; the Manage window clicked through by hand.
+**Next step:** none planned. Ideas wait in the Watchy repository's TODO.md.
+**Blocked on:** nothing.
+**Repo:** public main is clean (older history on the local-only branch private-history: never push it). This file is public: no server
+names, machines or paths in it. `Restarter.cs` still has a comment that names a machine: reword it with the next code change (it changes the DLL hash).
 **Open questions for the owner:** none.
 <!-- /CHECKPOINT -->
 
