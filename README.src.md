@@ -1,4 +1,4 @@
-<!-- README schema v4 -->
+<!-- README schema v4.1 -->
 <!--
   SOURCE of the store README (README schema v4, with the server-only no_visuals waiver in screenshots/shots.json).
   Edit THIS file, then run:  python -X utf8 tools/fold.py --check-badges
@@ -88,6 +88,14 @@ Before it goes, the world is saved. Then the server quits with {{key ExitCode}},
 | what the restarter is doing | "not due", "due, empty for 12 of 30 min", "planned restart at 04:00" |
 
 The **Watchy McRealmface** widget for Windows reads it over FTP (with your host's own login) and sends `restart-request.txt` for you. It is in this package's `WatchyMcRealmface` folder, and on GitHub. The exe is **Microsoft Azure signed** (Microsoft Azure Trusted Signing, signer "ross gilson"). Turn the file off with {{key StatusFileEnabled}}.
+
+The app also gives you Windows notifications before, during and after a restart:
+
+{{shot screenshots/01-notice-will-restart.png | Windows notification from the Watchy McRealmface app: Emberfall will restart soon, in about 4 minutes if the hall stays empty | The Watchy McRealmface app, before: a realm will restart soon.}}
+
+{{shot screenshots/02-notice-restarting.png | Windows notification from the Watchy McRealmface app: Emberfall is restarting, the world is being saved | The Watchy McRealmface app, during: the realm is restarting.}}
+
+{{shot screenshots/03-notice-back-up.png | Windows notification from the Watchy McRealmface app: Emberfall is back up, the restart is complete | The Watchy McRealmface app, after: the realm is back up.}}
 
 The server also publishes uptime, memory, players and the next restart as Steam server rules (`rb_up`, `rb_mem`, `rb_n`, `rb_rs`), never names: {{key SteamRulesEnabled}}. **Steam-only servers only:** a crossplay server answers no Steam query, so there the widget reads the status file over FTP.
 

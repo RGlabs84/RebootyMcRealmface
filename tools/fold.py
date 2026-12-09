@@ -39,7 +39,7 @@ def main() -> int:
         print("ERROR: libs-Tools/readme-forge not found beside this repo", file=sys.stderr)
         return 1
     forge = [sys.executable, "-I", "-X", "utf8", str(libs / "readme-forge" / "forge_readme.py"), str(repo_root / "README.src.md"),
-             str(dist_dir / "README.md"), "--manifest", str(manifest_path), "--code-root", str(repo_root), "--schema", "4"]
+             str(dist_dir / "README.md"), "--manifest", str(manifest_path), "--code-root", str(repo_root), "--schema", "4"]   # the source line says v4.1 (companion pictures); the forge reads it there
     if "--check-badges" in sys.argv:
         forge.append("--check-badges")
     print("[0/5] Forging README.md from README.src.md (schema 4)...")

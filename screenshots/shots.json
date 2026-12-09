@@ -1,1 +1,68 @@
-{ "schema": 1, "no_visuals": { "kind": "server-only", "reason": "Runs on the dedicated server only. The only thing a player sees is the restart warning, sent as text through the game's own centre-screen message; the mod draws nothing itself." } }
+{
+  "schema": 1,
+  "no_visuals": {
+    "kind": "server-only",
+    "reason": "Runs on the dedicated server only. The only thing a player sees is the restart warning, sent as text through the game's own centre-screen message; the mod draws nothing itself."
+  },
+  "companion": {
+    "app": "Watchy McRealmface",
+    "app_repo": "https://github.com/RGlabs84/WatchyMcRealmface",
+    "app_tag": "v1.2.1",
+    "app_version": "1.2.1",
+    "app_sha256": "bd2e55be4d4d54a8565d19c20872c2d278749c0f03ef84697b0597f2d2cb364f",
+    "app_file": "WatchyMcRealmface/WatchyMcRealmface-1.2.1-win-x64.zip"
+  },
+  "shots": [
+    {
+      "kind": "companion",
+      "file": "screenshots/01-notice-will-restart.png",
+      "app_path": "docs/shots/app-06-notice-will-restart.png",
+      "sha256": "176137ebb0ac5448ea125f2c114b13ad4541e0825e6731ec92b49e83f0ba0db9",
+      "covers": "notice-will-restart",
+      "claim": "Windows notifications before, during and after a restart",
+      "shows": "the Watchy McRealmface app's Windows notification that a realm will restart soon",
+      "date": "2026-12-08",
+      "resolution": "342x158",
+      "method": "screen",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    },
+    {
+      "kind": "companion",
+      "file": "screenshots/02-notice-restarting.png",
+      "app_path": "docs/shots/app-07-notice-restarting.png",
+      "sha256": "095e0cc1ba502232255225919651127950f6e7ba5ea543406ecbc3bd09d23667",
+      "covers": "notice-restarting",
+      "claim": "Windows notifications before, during and after a restart",
+      "shows": "the Watchy McRealmface app's Windows notification that a realm is restarting",
+      "date": "2026-12-08",
+      "resolution": "350x134",
+      "method": "screen",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    },
+    {
+      "kind": "companion",
+      "file": "screenshots/03-notice-back-up.png",
+      "app_path": "docs/shots/app-08-notice-back-up.png",
+      "sha256": "e7211bb0a21fdbaa3499d120fa6247bd86d441310f169fb2cf3db17a61cdd9b0",
+      "covers": "notice-back-up",
+      "claim": "Windows notifications before, during and after a restart",
+      "shows": "the Watchy McRealmface app's Windows notification that a realm is back up after its restart",
+      "date": "2026-12-08",
+      "resolution": "350x134",
+      "method": "screen",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    }
+  ]
+}
