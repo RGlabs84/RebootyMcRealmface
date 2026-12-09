@@ -7,10 +7,10 @@
   "companion": {
     "app": "Watchy McRealmface",
     "app_repo": "https://github.com/RGlabs84/WatchyMcRealmface",
-    "app_tag": "v1.3.0",
-    "app_version": "1.3.0",
-    "app_sha256": "8378a5e28d372bd5c71d6c0d935ab1cd255473de14fc20b6c24ed0a1b066117d",
-    "app_file": "WatchyMcRealmface/WatchyMcRealmface-1.3.0-win-x64.zip"
+    "app_tag": "v1.3.2",
+    "app_version": "1.3.2",
+    "app_sha256": "5cb5e911d78dfa1128c4e37bd2ae72759ce012d289d03eb9a859347e643cba4b",
+    "app_file": "WatchyMcRealmface/WatchyMcRealmface-1.3.2-win-x64.zip"
   },
   "shots": [
     {

@@ -1,0 +1,50 @@
+date 2026-12-09 17:15:43; RebootyMcRealmface 0.2.1 sha256 4f6d6c2fd761eed69325a243f6dcd51d8ed419e3383adb8d7281331ec1a9c55a; port 2584
+smoke: server pid 31936, port 2584, waiting up to 300s
+smoke: server up after ~35 s; letting it run 20 s
+==== status.json while running
+{"schema":1,"at":"2026-12-09T22:16:35Z","beatSec":5,"source":"RebootyMcRealmface","version":"0.2.1","watcherAgeSec":0,"limits":{"upH":12,"idleMin":30},"servers":[{"name":"Rebooty Smoke","state":"active","verdict":"not due: up 0.0 h of 12 h, using 1.4 GB","upH":0.01,"memGB":1.39,"memPeakGB":1.39,"players":0,"countAgeMin":0,"who":[],"can":["restart","shutdown","settings"],"settings":[{"key":"RestarterEnabled","type":"switch","value":"true","help":"Restart the server by the rules below. Off: status only."},{"key":"MaxUptimeHours","type":"number","value":"12","min":0,"max":720,"help":"A restart is due after this many hours up. 0: never for uptime."},{"key":"MaxMemoryGB","type":"number","value":"0","min":0,"max":256,"help":"A restart is due once the server uses this much memory (GB). 0: never for memory."},{"key":"MemoryMinUptimeHours","type":"number","value":"2","min":0,"max":720,"help":"The memory rule waits until the server has been up this long."},{"key":"OnlyWhenEmpty","type":"switch","value":"true","help":"A due restart waits until nobody is online. Off: it is announced and done with players on, after the warnings."},{"key":"EmptyMinutes","type":"whole","value":"30","min":0,"max":1440,"help":"How long the server must be empty before a due restart."},{"key":"MaxWaitHours","type":"number","value":"0","min":0,"max":168,"help":"If a due restart has waited this long for an empty server, it is announced and done anyway. 0: wait for ever."},{"key":"DailyTimes","type":"text","value":"","help":"Fixed restarts every day, server local time, comma separated, e.g. 04:00,16:00. Done with players on, after the warnings."},{"key":"WarnMinutes","type":"text","value":"10,5,1","help":"Minutes before a restart with players on at which everyone is warned."},{"key":"MinUptimeMinutes","type":"number","value":"0","min":0,"max":1440,"help":"Never restart a server that has been up for less than this."},{"key":"DiscordWebhookUrl","type":"secret","value":"","help":"This server's Discord webhook address. A secret: it stays in this file, and is never synced, logged or shown in status.json. Empty: no posts."},{"key":"DiscordStops","type":"switch","value":"true","help":"Post planned restarts and shutdowns, when they happen, and when one is called off."},{"key":"DiscordOnline","type":"switch","value":"true","help":"Post when the server is up. Turn it off if another mod already says so."},{"key":"DiscordSettings","type":"switch","value":"false","help":"Post when a setting is changed from outside (Watchy McRealmface): which one, from what to what."}]}]}
+==== RebootyMcRealmface lines (BepInEx log)
+[Info   :   BepInEx] Loading [RebootyMcRealmface 0.2.1] (wubarrk.rebootymcrealmface)
+[Info   :RebootyMcRealmface] RebootyMcRealmface 0.2.1 loaded. It works only on a dedicated server; on a client or a hosted game it stays idle.
+[Info   : Unity Log] Registered 'wubarrk.rebootymcrealmface ConfigSync' RPC - waiting for incoming connections
+[Info   :RebootyMcRealmface] [Steam] server rules will be published (rb_up, rb_mem, rb_n, rb_rs, rb_sd, rb_v)
+[Info   :RebootyMcRealmface] [Restarter] RESTARTING: requested by the admin
+[Info   :RebootyMcRealmface] [Told everyone] Der Server startet jetzt neu. Die Welt ist gespeichert. Gleich geht es weiter!
+[Info   :RebootyMcRealmface] [Restarter] world saved
+[Info   :RebootyMcRealmface] [Restarter] quitting with exit code 3 for the host to start the server again
+==== 14 error / exception line(s), 0 naming RebootyMcRealmface
+  2x [Error  : Unity Log] AsyncResourceUpload failed.
+  2x [Error  : Unity Log] This custom render path shader needs to have at least 1 passes.
+  1x [Error  : Unity Log] Could not find material Hidden/VideoDecode. Make sure the Video shaders are included in your build, in the Built-in Shader Settings section of the Graphics Settings.
+  1x [Error  : Unity Log] Could not find video decode shader pass YCbCr_To_RGB1 in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass YCbCrA_To_RGBAFull in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass YCbCrA_To_RGBA in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass Flip_RGBA_To_RGBA in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass Flip_RGBASplit_To_RGBA in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass Flip_NV12_To_RGB1 in shader <not found>
+  1x [Error  : Unity Log] Could not find video decode shader pass Flip_NV12_To_RGBA in shader <not found>
+  1x [Error  : Unity Log] Could not find material Hidden/VideoComposite. Make sure the Video shaders are included in your build, in the Built-in Shader Settings section of the Graphics Settings.
+  1x [Error  : Unity Log] Could not find video decode shader pass Default in shader <not found>
+PASS  RebootyMcRealmface 0.2.1 loaded
+PASS  status.json written and parses ()
+PASS  status: schema 1, source RebootyMcRealmface, beat 5 s
+PASS  status: the realm 'Rebooty Smoke', active, 0 players, who = []
+PASS  status: uptime 0.01 h, memory 1.39 GB, peak 1.39 GB are real numbers
+PASS  status: restarter verdict 'not due: up 0.0 h of 12 h, using 1.4 GB'
+PASS  status: limits upH 12, idleMin 30
+PASS  Steam rules: the mod looked for SteamGameServer.SetKeyValue (A2S itself NOT ASSESSED here)
+PASS  request taken: restart-request.txt deleted
+PASS  log: RESTARTING: requested by the admin
+PASS  9L: everyone told in the admin's language (WarningLanguage = German)
+PASS  9L: no English text sent while German is set
+PASS  log: world saved
+PASS  a finished world save (_main.N.ok) after the request (17:16:45 vs request 17:16:39)
+PASS  the server quit by itself within 90 s
+PASS  exit code 3 = the configured 3
+PASS  last status says deactivating, restarting now (deactivating: restarting now: requested by the admin)
+PASS  0 error / exception lines naming the mod (0; 14 other)
+PASS  registry HKCU\Software\IronGate exactly as before
+PASS  registry: no player setting written (only Unity session bookkeeping)
+==== VERDICT: PASS  (0 failed of 20 checks; ready=True)
+     not covered: a player joining (warnings on screen), A2S_RULES on the wire, a host that restarts the process
+all output: %USERPROFILE%\valheim-testbed\autotest-rebooty\server-20261209-171542

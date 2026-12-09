@@ -23,7 +23,7 @@ namespace RebootyMcRealmface
     {
         public const string ModGUID = "wubarrk.rebootymcrealmface";
         public const string ModName = "RebootyMcRealmface";
-        public const string ModVersion = "0.2.0";
+        public const string ModVersion = "0.2.1";
 
         internal static Plugin Instance { get; private set; } = null!;
         internal static ManualLogSource Log { get; private set; } = null!;

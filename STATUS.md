@@ -6,7 +6,7 @@ webhook per server (Discord.cs; secret: never synced, logged or in the status), 
 **Gate (SSRG v1.3) on DLL 15e3714d7f22:** build 0/0; refcheck client + server OK; words 582 of 582; smoke 20 of 20; scenarios 48 of 49 (the 49th,
 a2s on a -public 0 server, cannot be answered and is opt-in); client runs 30 of 30 and 32 of 32; upgrade from 0.1.0 6 of 6; design check 28 of 28;
 manifest 5 of 5; badges 26 of 26; pictures live 6 of 6. Served: Thunderstore 8 of 8, GitHub same zip, Hexium 7 of 8 (manifest rewritten).
-**Not tested:** a post to the real Discord; a rented host leaving a server down after a shutdown; the Manage window clicked through by hand.
+**Real Discord:** test posts sent from Watchy arrived (owner, 2026-12-09). **Not tested:** a rented host leaving a server down after a shutdown; the Manage window clicked through by hand.
 **Next step:** none planned. Ideas wait in the Watchy repository's TODO.md.
 **Blocked on:** nothing.
 **Repo:** public main is clean (older history on the local-only branch private-history: never push it). This file is public: no server

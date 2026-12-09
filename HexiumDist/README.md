@@ -5,7 +5,7 @@
 # 🐏 RebootyMcRealmface
 
 ![ᛉ REBOOTYMCREALMFACE · THE SERVER RESTARTS ITSELF, AND SAYS SO](https://img.shields.io/badge/REBOOTYMCREALMFACE-THE_SERVER_RESTARTS_ITSELF%2C_AND_SAYS_SO-16a34a?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTUgNkwxIDJNNSA2TDkgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2VjYzliIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.2.0](https://img.shields.io/badge/VERSION-0.2.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.2.1](https://img.shields.io/badge/VERSION-0.2.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![SERVER ONLY · NOTHING FOR PLAYERS TO INSTALL](https://img.shields.io/badge/SERVER_ONLY-NOTHING_FOR_PLAYERS_TO_INSTALL-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | ⏱️ **Uptime** | 🧠 **Memory** | 🕓 **Daily times** | 📣 **10 languages** |
@@ -22,12 +22,20 @@ Rented hosts such as G-Portal give you no shell, only FTP. So the mod also write
 
 ---
 
-![ᛞ NEW IN 0.2.0 · RUN IT FROM YOUR DESKTOP](https://img.shields.io/badge/NEW_IN_0.2.0-RUN_IT_FROM_YOUR_DESKTOP-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.2.1 · OFF UNTIL YOU SAY SO](https://img.shields.io/badge/NEW_IN_0.2.1-OFF_UNTIL_YOU_SAY_SO-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Shut down, reboot and change the rules from the Watchy McRealmface widget, and let Discord know.**
+**The Watchy McRealmface widget no longer starts with Windows by itself.**
 
 | You | It |
 |---|---|
+| **install the widget** | leaves start with Windows off |
+| **want it to start with Windows** | right-click the widget and choose Start with Windows |
+| **update the widget** | keeps the choice you already have |
+| **exit it from the tray** | closes cleanly, even if you never opened its window |
+
+The server mod works exactly as in 0.2.0.
+
+---|---|
 | **press Shut down in the widget** | warns the players, saves the world, and stays down until you start it again |
 | **change a rule in the widget** | checks every value itself, takes all of them or none, and reports what it has now |
 | **give it a Discord webhook** (`DiscordWebhookUrl`) | posts restarts, shutdowns and when it is up, in your language, without ever pinging anybody |
@@ -89,29 +97,29 @@ The **Watchy McRealmface** widget for Windows reads it over FTP (with your host'
 
 **The Manage button on each card changes that realm's rules, reboots it or shuts it down.** It asks first, and your server checks every value itself:
 
-![One realm's card in the Watchy McRealmface app, with its Manage button](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-11-card-manage.png)
+![One realm's card in the Watchy McRealmface app, with its Manage button](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.2/docs/shots/app-11-card-manage.png)
 
 *The Watchy McRealmface app: every realm's card has a Manage button.*
 
-![The Manage window in the Watchy McRealmface app: restart rules, Discord webhook, Reboot now and Shut down buttons](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-09-manage-window.png)
+![The Manage window in the Watchy McRealmface app: restart rules, Discord webhook, Reboot now and Shut down buttons](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.2/docs/shots/app-09-manage-window.png)
 
 *The Watchy McRealmface app: one realm's rules, as its server reports them.*
 
-![The Watchy McRealmface app asks before a shutdown and wants the realm's name typed](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-10-shutdown-question.png)
+![The Watchy McRealmface app asks before a shutdown and wants the realm's name typed](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.2/docs/shots/app-10-shutdown-question.png)
 
 *The Watchy McRealmface app: are you sure? A shutdown wants the name typed.*
 
 The app also gives you Windows notifications before, during and after a restart:
 
-![Windows notification from the Watchy McRealmface app: Emberfall will restart soon, in about 4 minutes if the hall stays empty](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-06-notice-will-restart.png)
+![Windows notification from the Watchy McRealmface app: Emberfall will restart soon, in about 4 minutes if the hall stays empty](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.2/docs/shots/app-06-notice-will-restart.png)
 
 *The Watchy McRealmface app, before: a realm will restart soon.*
 
-![Windows notification from the Watchy McRealmface app: Emberfall is restarting, the world is being saved](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-07-notice-restarting.png)
+![Windows notification from the Watchy McRealmface app: Emberfall is restarting, the world is being saved](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.2/docs/shots/app-07-notice-restarting.png)
 
 *The Watchy McRealmface app, during: the realm is restarting.*
 
-![Windows notification from the Watchy McRealmface app: Emberfall is back up, the restart is complete](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.0/docs/shots/app-08-notice-back-up.png)
+![Windows notification from the Watchy McRealmface app: Emberfall is back up, the restart is complete](https://raw.githubusercontent.com/RGlabs84/WatchyMcRealmface/v1.3.2/docs/shots/app-08-notice-back-up.png)
 
 *The Watchy McRealmface app, after: the realm is back up.*
 

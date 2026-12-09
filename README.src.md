@@ -25,12 +25,20 @@ Rented hosts such as G-Portal give you no shell, only FTP. So the mod also write
 
 ---
 
-{{rune ᛞ | NEW IN {{version}} | RUN IT FROM YOUR DESKTOP | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | OFF UNTIL YOU SAY SO | 8b1e1e}}
 
-**Shut down, reboot and change the rules from the Watchy McRealmface widget, and let Discord know.**
+**The Watchy McRealmface widget no longer starts with Windows by itself.**
 
 | You | It |
 |---|---|
+| **install the widget** | leaves start with Windows off |
+| **want it to start with Windows** | right-click the widget and choose Start with Windows |
+| **update the widget** | keeps the choice you already have |
+| **exit it from the tray** | closes cleanly, even if you never opened its window |
+
+The server mod works exactly as in 0.2.0.
+
+---|---|
 | **press Shut down in the widget** | warns the players, saves the world, and stays down until you start it again |
 | **change a rule in the widget** | checks every value itself, takes all of them or none, and reports what it has now |
 | **give it a Discord webhook** ({{key DiscordWebhookUrl}}) | posts restarts, shutdowns and when it is up, in your language, without ever pinging anybody |

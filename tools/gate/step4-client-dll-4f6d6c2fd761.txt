@@ -1,0 +1,43 @@
+RebootyMcRealmface sha256 4f6d6c2fd761eed69325a243f6dcd51d8ed419e3383adb8d7281331ec1a9c55a, driver 058DBC9917F9, port 2640, 14098 MB free
+[client 17:29:46] run 20261209-172945, DLL 4f6d6c2fd761eed69325a243f6dcd51d8ed419e3383adb8d7281331ec1a9c55a
+[client 17:29:46] mirroring C:\Program Files (x86)\Steam\steamapps\common\Valheim into %USERPROFILE%\valheim-testbed\autotest-rebooty-client\client-game (first time: a few GB; afterwards only what changed)
+[client 17:29:46] mirroring C:\Program Files (x86)\Steam\steamapps\common\Valheim dedicated server into %USERPROFILE%\valheim-testbed\autotest-rebooty-client\server-game (first time: a few GB; afterwards only what changed)
+[client 17:29:48] safety baseline: 316 real game-data file(s) hashed; registry HKCU\Software\IronGate exported
+[client 17:30:34] server up, pid 47664, after 46 s
+[client 17:30:34] client started (pid 23536; a Valheim window opens)
+[client 17:40:27] server quit by itself, exit code 3
+[client] PASS  A  the client has no RebootyMcRealmface: server-only: the client carries only this driver
+[client] PASS  A  the run's server is set: target set, server folder found
+[client] PASS  A  log during phase A: no error or exception lines
+[client] PASS  J  join: in the server's world after 14 s as Rebootytester
+[client] PASS  J  log during phase J: no error or exception lines
+[client] PASS  P  the status counts this player: players 1, who [{"name":"Rebootytester","platform":"PC"}]
+[client] PASS  P  the status names this player: name 'Rebootytester', want 'Rebootytester'
+[client] PASS  P  the status gives the platform: platform 'PC' (a Steam client is PC)
+[client] PASS  P  log during phase P: no error or exception lines
+[client] PASS  H  a due restart waits while a player is on: verdict 'due (up 0.1 h), 1 player(s) online'
+[client] PASS  H  no restart in the next 60 s with this player on: still on, verdict 'due (up 0.1 h), 1 player(s) online'
+[client] PASS  H  no warning while it only waits: no centre message
+[client] PASS  H  log during phase H: no error or exception lines
+[client] PASS  W  the status shows the planned restart: verdict 'planned restart at 17:38 (in 2 min): requested by the admin', restartInMin 2
+[client] PASS  W  this player is warned with the time really left: centre message 'Server restart in 2 minutes.', want 'Server restart in 2 minutes.'
+[client] PASS  W  log during phase W: no error or exception lines
+[client] PASS  C  the plan is called off: verdict 'due (up 0.1 h), 1 player(s) online'
+[client] PASS  C  no restart in the 150 s after (past the cancelled time): still on, verdict 'due (up 0.1 h), 1 player(s) online'
+[client] PASS  C  no more warnings after the cancel: no centre message
+[client] PASS  C  log during phase C: no error or exception lines
+[client] PASS  R  the one-minute warning reaches this player: Server restart in 1 minute. Find a safe spot!
+[client] PASS  R  "restarting now" reaches this player: Server restart in 1 minute. Find a safe spot! | Server restarting now. The world is saved. Back in a moment!
+[client] PASS  R  then the server goes: disconnected 33 s after the last warning
+[client] PASS  R  log during phase R: no error or exception lines
+[client] PASS  end  log over the whole run: no error or exception lines
+[server] PASS  the server sent 'in 2 minutes' for a restart asked 2 minutes out
+[server] PASS  the server logged the cancel
+[server] PASS  the server restarted on the second request
+[server] PASS  a finished world save (_main.N.ok) at the restart (17:39:54)
+[server] PASS  the server quit by itself with exit code 3 (got 3)
+[rig] PASS  the game's registry settings (HKCU\Software\IronGate) are exactly as before
+[rig] PASS  the real game data (316 file(s)) is byte-identical before and after
+
+==== VERDICT: PASS  (32 pass, 0 fail, 0 skipped of 32 checks; 0 RebootyMcRealmface error lines; DLL 4f6d6c2fd761)
+all output: %USERPROFILE%\valheim-testbed\autotest-rebooty-client\runs\20261209-172945

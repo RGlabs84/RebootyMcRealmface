@@ -23,7 +23,7 @@ namespace RebootyMcRealmface
     /// The restart: tell everyone, write the status ("deactivating"), wait 3 s for the message to land, save the world
     /// (ZNet.Save(true), synchronous; decompile ZNet.cs:1401-1425), then Application.Quit(ExitCode). Vanilla's quit path saves
     /// once more (Game.OnApplicationQuit -> Game.Shutdown -> ZNet.Shutdown(save)), which costs about a second.
-    /// The verdict strings match the TheWall idle-restart watcher's, so Watchy McRealmface reads both the same way.
+    /// The verdict strings match an idle-restart watcher's, so Watchy McRealmface reads both the same way.
     /// </summary>
     internal sealed class Restarter
     {

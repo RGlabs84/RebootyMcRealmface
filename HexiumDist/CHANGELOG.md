@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.1] - Off Until You Say So
+
+### Changed
+- **The Watchy McRealmface widget in this package no longer starts with Windows by itself.** Its installer leaves that off; turn it on from the
+  widget's right-click menu if you want it. Updating keeps the choice you already have. The package carries Watchy McRealmface 1.3.2.
+- The server mod works exactly as in 0.2.0.
+
+### Fixed
+- **The widget closes properly** when it started in the tray and its window was never opened. It used to crash on Exit.
+
 ## [0.2.0] - Run It From Your Desktop
 
 ### Added

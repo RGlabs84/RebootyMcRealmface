@@ -1,6 +1,6 @@
 {
     "name": "RebootyMcRealmface",
-    "version_number": "0.2.0",
+    "version_number": "0.2.1",
     "website_url": "https://wubarrk.rossgilsonlabs.dev/",
     "description": "Server-only: restarts your server on uptime, memory or daily times, and reboots or shuts it down from your desktop. Warns players in 10 languages, saves first, posts to your Discord. Comes with the Watchy McRealmface widget.",
     "dependencies": [

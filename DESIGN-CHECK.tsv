@@ -1,5 +1,5 @@
 # id	status	evidence	note	claim
-# Evidence runs, all on DLL 15e3714d7f2239504151bc635d73cf1e9d86088c359320bf924741016ebc3d30 (0.2.0), 2026-12-09: tools/gate/*-dll-15e3714d7f22.txt
+# Evidence runs, all on DLL 4f6d6c2fd761eed69325a243f6dcd51d8ed419e3383adb8d7281331ec1a9c55a (0.2.1), 2026-12-09: tools/gate/*-dll-4f6d6c2fd761.txt
 # (0.1.0 was checked on DLL 20785446a13d, 2026-12-08: the same folder)
 D2.1	pass	smoke;offline:status.json written and parses;StatusFile.cs:40	smoke 20 of 20	It writes BepInEx/config/RebootyMcRealmface/status.json every StatusIntervalSeconds, written so a reader never sees half a file
 D2.2	pass	smoke;offline:are real numbers	uptime, memory 1.4 GB and peak measured on a Windows server; Linux /proc path not run	The status carries the server's uptime, its memory now and its peak memory, and the restarter's verdict
