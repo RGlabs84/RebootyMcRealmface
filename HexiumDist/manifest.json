@@ -1,7 +1,7 @@
 {
     "name": "RebootyMcRealmface",
     "version_number": "0.1.0",
-    "website_url": "https://ravenirongames.com/",
+    "website_url": "https://wubarrk.rossgilsonlabs.dev/",
     "description": "Server-only restarter: restart on uptime, memory, daily times or on request, warn players in 10 languages, save, quit for the host to restart. Writes a status file and Steam rules for the Watchy McRealmface desktop widget.",
     "dependencies": [
         "denikson-BepInExPack_Valheim-5.4.2360"
